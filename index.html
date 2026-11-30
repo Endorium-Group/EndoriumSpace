@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EndoriumFort — Le bastion souverain, auto-hébergé</title>
-  <meta name="description" content="EndoriumFort, bastion PAM souverain et auto-hébergé : accès SSH, RDP, VNC et navigateur isolé, MFA, coffre chiffré, audit infalsifiable. Open-core, air-gap." />
+  <meta name="description" content="EndoriumFort, bastion PAM souverain et auto-hébergé : accès SSH, RDP, VNC et navigateur isolé, MFA, coffre chiffré, journal d'audit chaîné. Open-core, air-gap." />
   <link rel="canonical" href="https://endorium.space/" />
   <meta property="og:title" content="EndoriumFort — Le bastion souverain, auto-hébergé" />
   <meta property="og:description" content="Gestion des accès à privilèges auto-hébergée et souveraine. Open-core, air-gap, licence hors-ligne post-quantique." />
@@ -35,7 +35,7 @@
     "name": "EndoriumFort",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Docker, Kubernetes, Linux",
-    "description": "Bastion PAM auto-hébergé et souverain : accès à privilèges, MFA, coffre chiffré, audit infalsifiable, gouvernance JIT. Open-core.",
+    "description": "Bastion PAM auto-hébergé et souverain : accès à privilèges, MFA, coffre chiffré, journal d'audit chaîné, gouvernance JIT. Open-core.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Community Edition" }
   }
   </script>
@@ -128,7 +128,7 @@
           <article class="card"><span class="badge badge--ce">CE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>MFA forte</h3><p>TOTP et passkeys/WebAuthn, imposables à l'échelle de l'organisation.</p></article>
           <article class="card"><span class="badge badge--ce">CE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Coffre-fort de secrets</h3><p>Identifiants chiffrés AES-256-GCM, jamais exposés en clair aux opérateurs.</p></article>
           <article class="card"><span class="badge badge--ee">EE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5L12 20l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div><h3>Gouvernance JIT</h3><p>Accès juste-à-temps, double approbation, identifiants éphémères, élévation tracée.</p></article>
-          <article class="card"><span class="badge badge--ce">CE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><path d="M8 7h.01M8 17h.01"/></svg></div><h3>Audit infalsifiable</h3><p>Journal d'événements chaîné (HMAC) : toute altération est détectable et vérifiable.</p></article>
+          <article class="card"><span class="badge badge--ce">CE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><path d="M8 7h.01M8 17h.01"/></svg></div><h3>Audit chaîné</h3><p>Journal d'événements chaîné (HMAC) : toute altération est détectable et vérifiable.</p></article>
           <article class="card"><span class="badge badge--ee">EE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>SSO, LDAP/AD, SCIM</h3><p>Fédération d'identité (OIDC/SAML), annuaire et provisioning automatisé.</p></article>
           <article class="card"><span class="badge badge--ee">EE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="8" y="14" width="8" height="6" rx="1"/><path d="M6.5 11v2M17.5 11v2M12 16v-2"/></svg></div><h3>Cluster &amp; relais de site</h3><p>Haute disponibilité, et sites distants reliés par un relais qui appelle le bastion : aucun port à ouvrir. Mini PC, NAS Synology ou Docker, enrôlé par un code à usage unique.</p></article>
           <article class="card"><span class="badge badge--ce">CE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Rapports d'activité</h3><p>Sessions, connexions, demandes et commandes bloquées sur un jour, un mois, un trimestre ou un an, comparés à la période précédente. Export CSV, lui-même journalisé.</p></article>
@@ -250,7 +250,7 @@
             <tr><td>SSH web, proxy HTTP, navigateur isolé</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>MFA (TOTP + passkeys), RBAC</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>Coffre-fort AES-256-GCM</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><td>Audit infalsifiable &amp; sessions live</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Audit chaîné &amp; sessions live</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>Rapports d'activité (jour → année, export CSV)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>Partage de fichiers (drive web, partages)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><td>Transfert de fichiers dans les sessions SSH (SFTP/SCP)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
@@ -288,7 +288,7 @@
         <div class="section-head center">
           <span class="eyebrow">Sécurité &amp; conformité</span>
           <h2>Conçu pour l'audit</h2>
-          <p class="lead">Cryptographie standard (OpenSSL), MFA imposable, timeout d'inactivité, politique de mot de passe forte, audit infalsifiable et chiffrement de la base au repos.</p>
+          <p class="lead">Cryptographie standard (OpenSSL), MFA imposable, expiration sur inactivité, politique de mot de passe robuste, coffre chiffré et journal d'audit chaîné dont toute altération est détectable.</p>
         </div>
         <div class="grid grid-3" style="margin-bottom:34px">
           <article class="card"><h3>Cryptographie éprouvée</h3><p>SHA-256/HMAC, scrypt, AES-256-GCM et CSPRNG via OpenSSL. Aucune cryptographie maison.</p></article>
@@ -296,16 +296,17 @@
           <article class="card"><h3>Données protégées</h3><p>Secrets en coffre AES-256-GCM, journal d'audit chaîné par HMAC, backend non-root, TLS 1.2/1.3. Les fichiers partagés restent dans un service à part, sans accès à la base ni au réseau sortant.</p></article>
         </div>
         <div class="center">
-          <p style="font-weight:600; color:var(--text); margin-bottom:6px;">Conçu pour s'aligner sur les principaux référentiels</p>
+          <p style="font-weight:600; color:var(--text); margin-bottom:6px;">Conçu pour aider à répondre aux exigences de</p>
           <div class="pill-row">
-            <span class="pill">ANSSI</span>
+            <span class="pill">NIS 2 (art. 21)</span>
+            <span class="pill">Guide d'hygiène ANSSI · PA-022</span>
             <span class="pill">ISO/IEC 27001</span>
-            <span class="pill">SOC 2</span>
             <span class="pill">RGPD</span>
-            <span class="pill">NIST 800-53 / 63B</span>
-            <span class="pill">PCI DSS</span>
+            <span class="pill">NIST SP 800-53 / 800-63B</span>
+            <span class="pill">PCI DSS v4</span>
+            <span class="pill">SOC 2</span>
           </div>
-          <p class="disclaimer">Les contrôles techniques du produit sont <strong>conçus pour s'aligner</strong> sur ces référentiels et faciliter un audit. EndoriumFort n'est pas « certifié » : la conformité d'ensemble dépend aussi de contrôles organisationnels et d'un audit par un tiers accrédité, à la charge de l'organisation exploitante.</p>
+          <p class="disclaimer">EndoriumFort ne détient à ce jour <strong>aucune certification ni qualification</strong>. Ses contrôles techniques sont conçus pour faciliter la conformité de l'organisation qui l'exploite. NIS 2, ISO 27001, SOC 2 ou PCI DSS s'appliquent à une organisation, pas à un logiciel : leur respect dépend aussi de vos mesures organisationnelles et, selon le cas, d'un audit par un tiers accrédité.</p>
         </div>
       </div>
     </section>
@@ -466,8 +467,8 @@ cp licence.jws /app/data/license.jws
         <div class="section-head center"><span class="eyebrow">Cas d'usage</span><h2>Pensé pour les équipes qui doivent rendre des comptes</h2></div>
         <div class="grid grid-2">
           <article class="card"><h3>Accès de prestataires &amp; tiers</h3><p>Donnez un accès encadré, tracé et temporaire à des intervenants externes, sans partager de mot de passe ni ouvrir votre réseau.</p></article>
-          <article class="card"><h3>Conformité réglementaire</h3><p>Audit infalsifiable, MFA, moindre privilège et preuves exploitables pour vos audits (ANSSI, ISO 27001, RGPD, PCI…).</p></article>
-          <article class="card"><h3>Environnements air-gap &amp; souverains</h3><p>Secteur public, santé, OIV, défense : un bastion qui fonctionne totalement hors-ligne, sous votre contrôle.</p></article>
+          <article class="card"><h3>Conformité réglementaire</h3><p>Journal d'audit chaîné, MFA, moindre privilège et preuves exploitables pour vos audits (NIS 2, ISO 27001, RGPD, PCI DSS…).</p></article>
+          <article class="card"><h3>Environnements air-gap &amp; souverains</h3><p>Secteur public, santé, industrie : un bastion qui fonctionne totalement hors-ligne, sous votre contrôle.</p></article>
           <article class="card"><h3>Cabinets &amp; métiers du tertiaire</h3><p>Comptables, avocats, notaires, courtiers : dossiers clients, logiciel métier et poste du cabinet depuis la maison, sans VPN, avec la preuve de qui a consulté quoi.</p></article>
           <article class="card"><h3>Accès multi-sites</h3><p>Reliez des réseaux distants (sites, labos, domicile d'un intervenant) via des relais, sans VPN à maintenir.</p></article>
         </div>
@@ -492,7 +493,8 @@ cp licence.jws /app/data/license.jws
           <details><summary>Mes données partent-elles vers un cloud ?</summary><div class="a">Non. EndoriumFort est auto-hébergé : tout reste sur votre infrastructure. Aucune télémétrie n'est imposée, et les licences Enterprise se vérifient hors-ligne.</div></details>
           <details><summary>Est-ce utilisable en air-gap ?</summary><div class="a">Oui. L'image peut être chargée depuis un tarball signé et la licence se vérifie localement, sans aucun appel réseau — adapté aux environnements totalement isolés.</div></details>
           <details><summary>Comment fonctionne la licence Enterprise ?</summary><div class="a">C'est un fichier signé par une signature hybride post-quantique (Ed25519 + ML-DSA-65), vérifié 100 % hors-ligne. À l'expiration, le premium se désactive proprement sans casser le socle gratuit.</div></details>
-          <details><summary>EndoriumFort est-il certifié ISO 27001 / SOC 2 / ANSSI ?</summary><div class="a">Les contrôles techniques sont conçus pour s'aligner sur ces référentiels et faciliter un audit. La certification elle-même relève d'un audit par un tiers accrédité et de contrôles organisationnels propres à votre organisation.</div></details>
+          <details><summary>EndoriumFort rend-il conforme à NIS 2 ?</summary><div class="a">Aucun produit ne rend conforme à NIS 2 : la directive s'impose aux organisations, qui doivent prendre des mesures techniques et organisationnelles. EndoriumFort couvre une partie de celles attendues par l'article 21 : contrôle des accès à privilèges, authentification multifacteur, traçabilité des actions, chiffrement des secrets. Pour vos questionnaires de sécurité fournisseurs, écrivez-nous.</div></details>
+          <details><summary>EndoriumFort est-il certifié ISO 27001 / SOC 2 / ANSSI ?</summary><div class="a">Non, pas à ce jour : EndoriumFort ne détient aucune certification ni qualification. Ses contrôles techniques sont conçus pour faciliter vos audits. ISO 27001 et SOC 2 s'appliquent à une organisation, pas à un logiciel ; pour un produit, l'ANSSI délivre la certification CSPN et des qualifications, que nous n'annoncerons ici qu'une fois l'évaluation engagée.</div></details>
           <details><summary>EndoriumFort peut-il remplacer notre VPN ?</summary><div class="a">Pour l'accès au bureau, oui : avec Endorium Workspace, les collaborateurs ouvrent leurs dossiers (y compris sur votre serveur de fichiers actuel), leur logiciel métier et leur poste depuis un navigateur. Seules les ressources publiées sont atteignables, chaque accès est authentifié, borné dans le temps et journalisé. Le réseau interne n'est jamais exposé au poste distant.</div></details>
           <details><summary>Faut-il encore un serveur de rebond ?</summary><div class="a">Non. La machine de rebond native ouvre un bureau jetable dans la console : un navigateur confiné à une liste blanche, un dossier de session et des terminaux SSH. Rien n'est installé dans l'infrastructure, et chaque page visitée, destination refusée, fichier ou copie est journalisé.</div></details>
           <details><summary>Comment relier un site distant sans ouvrir de port ?</summary><div class="a">Avec un relais (Enterprise) : un mini PC, un NAS Synology ou un conteneur Docker sur le site. Il appelle le bastion par une liaison sortante chiffrée, s'enrôle avec un code à usage unique saisi sur sa page locale, et ne joint que les cibles qu'on lui a autorisées.</div></details>

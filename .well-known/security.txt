@@ -1,0 +1,6 @@
+# Signalement des vulnérabilités d'EndoriumFort (RFC 9116)
+Contact: mailto:security@endorium.space
+Expires: 2027-11-30T00:00:00.000Z
+Policy: https://endorium.space/community/signaler-vulnerabilite/
+Preferred-Languages: fr, en
+Canonical: https://endorium.space/.well-known/security.txt

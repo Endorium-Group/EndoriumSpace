@@ -1,6 +1,6 @@
 # Journal d'audit
 
-EndoriumFort écrit chaque événement de sécurité — connexions, sessions, transferts, administration, refus — dans un **journal infalsifiable**. Il est consultable dans la section **Journal** par les administrateurs et les auditeurs.
+EndoriumFort écrit chaque événement de sécurité — connexions, sessions, transferts, administration, refus — dans un **journal chaîné**, dont toute altération est détectable. Il est consultable dans la section **Journal** par les administrateurs et les auditeurs.
 
 ## Où il est stocké
 

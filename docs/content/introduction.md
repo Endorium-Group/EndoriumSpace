@@ -1,6 +1,6 @@
 # Introduction
 
-**EndoriumFort** est un **bastion** de gestion des accès à privilèges (PAM), auto-hébergé et souverain. Il centralise et sécurise vos accès d'administration — SSH, HTTP, navigateur isolé, partage de fichiers — derrière une authentification forte, un coffre-fort de secrets et un journal d'audit infalsifiable.
+**EndoriumFort** est un **bastion** de gestion des accès à privilèges (PAM), auto-hébergé et souverain. Il centralise et sécurise vos accès d'administration — SSH, HTTP, navigateur isolé, partage de fichiers — derrière une authentification forte, un coffre-fort de secrets et un journal d'audit chaîné.
 
 Cette documentation couvre l'**édition Community (CE)** : **gratuite pour un usage non commercial**, à code source ouvert à la lecture et à l'audit, et pleinement fonctionnelle seule.
 
@@ -18,7 +18,7 @@ Cette documentation couvre l'**édition Community (CE)** : **gratuite pour un us
 - **MFA forte** — TOTP et passkeys/WebAuthn, imposables à toute l'organisation.
 - **RBAC** — rôles et permissions (admin, opérateur, auditeur…), avec périmètre d'accès par utilisateur.
 - **Motif d'accès** — popup de justification et numéro de ticket exigibles par ressource, rattachés à l'audit.
-- **Sessions en direct**, supervision en lecture seule, et **journal d'audit infalsifiable** (chaîne de hachage vérifiable) exportable en CSV.
+- **Sessions en direct**, supervision en lecture seule, et **journal d'audit chaîné** (chaîne de hachage vérifiable) exportable en CSV.
 - **1 nœud autonome**, déployé en **deux conteneurs** (le bastion et le service de partage de fichiers).
 
 ## Au-delà de la CE

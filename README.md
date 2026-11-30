@@ -42,6 +42,7 @@ EndoriumSpace/
 ├── styles.css          système de design (clair + sombre)
 ├── main.js             thème, menu mobile, onglets, copie, animations
 ├── robots.txt          déclare le sitemap
+├── .well-known/security.txt  contact sécurité (RFC 9116)
 ├── sitemap.xml         URL de référence (généré)
 ├── assets/
 │   ├── logo-*.png      logos repris du produit
@@ -233,6 +234,14 @@ juridiquement si elles sont enfreintes.
   certifications.
 - **Conformité** — écrire « conçu pour s'aligner » ou « prêt pour l'audit »,
   jamais « certifié » : aucun audit tiers n'a été réalisé à ce jour.
+- **Pas de faux label** — ne pas écrire « conforme NIS 2 », « qualifié », « visa
+  ANSSI » ni afficher un logo d'organisme : NIS 2, ISO 27001, SOC 2 et PCI DSS
+  s'appliquent à une organisation, pas à un logiciel. Les référentiels se citent
+  par leur document (« Guide d'hygiène ANSSI · PA-022 »), pas par l'agence.
+  « Évaluation CSPN en cours » seulement une fois le contrat avec le CESTI signé.
+- **Ne pas promettre ce que le produit ne fait pas** : pas de « chiffrement de la
+  base au repos » (la base n'est pas chiffrée par l'application), « journal
+  chaîné, altération détectable » plutôt qu'« infalsifiable ».
 - **Aucun secret réel** dans les exemples de code.
 
 ---

@@ -6,7 +6,7 @@ EndoriumFort suit un modèle **open-core** : un socle au code public et auditabl
 
 - **Code public**, lisible et auditable : [Endorium-Group/EndoriumFort-CE](https://github.com/Endorium-Group/EndoriumFort-CE).
 - Se construit et fonctionne **seule**, sans licence ni connexion à un service tiers.
-- Couvre tout ce que décrit cette documentation, hors pages et sections marquées *Enterprise* : terminal SSH et transfert de fichiers, navigateur isolé, machine de rebond, accès direct aux applications, partage de fichiers, Workspace et appareils connus, coffre-fort, MFA, rôles et périmètre, règles d'accès, garde-fou de commandes, sessions en direct et observation, journal d'audit infalsifiable, rapports, API.
+- Couvre tout ce que décrit cette documentation, hors pages et sections marquées *Enterprise* : terminal SSH et transfert de fichiers, navigateur isolé, machine de rebond, accès direct aux applications, partage de fichiers, Workspace et appareils connus, coffre-fort, MFA, rôles et périmètre, règles d'accès, garde-fou de commandes, sessions en direct et observation, journal d'audit chaîné, rapports, API.
 - Un nœud, en Docker, en paquet Debian ou sur Kubernetes.
 
 ### Ce que la licence CE autorise
