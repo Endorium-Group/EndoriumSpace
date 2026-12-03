@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-*Dernière mise à jour : 11/10/2026*
+*Dernière mise à jour : 03/12/2026*
 
 La présente politique décrit la manière dont les données personnelles sont traitées dans le cadre de l'utilisation du site **EndoriumSpace**, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi « Informatique et Libertés ».
 
@@ -15,7 +15,7 @@ Le responsable du traitement est **Louis TREARD**.
 
 | Donnée | Finalité | Base légale | Durée de conservation |
 |---|---|---|---|
-| Données du **formulaire / e-mail de contact** (nom, e-mail, message) | Répondre à votre demande | Intérêt légitime / mesures précontractuelles | 30 jours |
+| Données du **formulaire / e-mail de contact** (nom, prénom, e-mail, téléphone, société, message) | Répondre à votre demande et assurer le suivi commercial (fiche prospect dans notre CRM) | Consentement (formulaire) / mesures précontractuelles | 3 ans à compter du dernier contact |
 | **Journaux techniques** du serveur (adresse IP, horodatage, pages) | Sécurité et bon fonctionnement du site | Intérêt légitime | 30 jours |
 | **Préférence de thème** (clair/sombre) | Confort d'affichage | — (stockée localement dans votre navigateur, non transmise) | Jusqu'à effacement par vous |
 
@@ -23,7 +23,7 @@ Aucune autre donnée n'est collectée. Le site ne met en œuvre **aucun suivi pu
 
 ## Destinataires et sous-traitants
 
-Les données ne sont ni vendues, ni partagées. Elles sont traitées **uniquement par l'éditeur**. Le site étant **auto-hébergé**, **aucun sous-traitant** n'intervient dans l'hébergement.
+Les données ne sont ni vendues, ni partagées. Elles sont traitées **uniquement par l'éditeur**. Le site et le CRM qui reçoit les demandes de contact sont **auto-hébergés** : **aucun sous-traitant** n'intervient dans l'hébergement.
 
 ## Transferts hors UE
 

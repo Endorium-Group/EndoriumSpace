@@ -18,6 +18,17 @@ services:
     networks:
       - web
 
+  # Relais du formulaire de contact -> EspoCRM (Lead Capture).
+  # Créer contact-relay/.env à partir de contact-relay/.env.example.
+  endoriumspace-contact:
+    build: ./contact-relay
+    image: endoriumspace-contact:latest
+    container_name: endoriumspace-contact
+    restart: unless-stopped
+    env_file: ./contact-relay/.env
+    networks:
+      - web
+
 networks:
   web:
     external: true

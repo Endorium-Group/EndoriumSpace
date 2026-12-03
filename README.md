@@ -49,7 +49,8 @@ EndoriumSpace/
 │   ├── md.js           rendu Markdown (navigateur et générateur)
 │   ├── page.js         thème, sommaire mobile, copie (pages générées)
 │   ├── docs.js         recherche de la doc, anciens liens docs/#/<page>
-│   └── sizing.js       calculateur de dimensionnement (section #sizing)
+│   ├── sizing.js       calculateur de dimensionnement (section #sizing)
+│   └── contact.js      formulaire de contact (section #contact)
 ├── docs/
 │   ├── nav.js          sommaire : sections, pages, meta descriptions
 │   ├── content/        pages Markdown (source)
@@ -63,6 +64,7 @@ EndoriumSpace/
 ├── legal/
 │   ├── index.html      espace légal
 │   └── content/        mentions, politiques
+├── contact-relay/     relais formulaire de contact → EspoCRM (Node, sans dépendance)
 ├── scripts/build.mjs   générateur des pages statiques (Node, sans dépendance)
 ├── nginx.conf          redirections (index.html → /, /demo/ → GitHub Pages), 404
 ├── Dockerfile          image nginx servant le site
@@ -202,6 +204,29 @@ endorium.space {
 
 `nginx.conf` (dans l'image) redirige déjà `…/index.html` vers `…/` (301) et
 `/demo/` vers la démo publiée sur GitHub Pages (302) : rien à ajouter côté Caddy.
+
+### Formulaire de contact → EspoCRM
+
+Le formulaire de la section `#contact` envoie la demande en JSON à
+`/api/contact`. nginx la transmet au conteneur `endoriumspace-contact`
+(`contact-relay/`), qui écarte les robots (champ piège, envoi en moins de
+3 s), limite à 5 envois par IP et 60 au total par heure, exige le
+consentement, puis crée un **prospect (Lead)** dans EspoCRM par
+`POST /api/v1/LeadCapture/{clé}`. La clé ne quitte jamais le serveur.
+Sans relais (GitHub Pages, conteneur arrêté), le formulaire affiche un
+message d'échec et renvoie vers contact@endorium.space.
+
+Côté EspoCRM, une seule fois :
+1. *Administration → Lead Capture → Créer* : nom « Site endorium.space »,
+   **Payload Fields** : `firstName`, `lastName`, `emailAddress`,
+   `phoneNumber`, `accountName`, `description` ; Lead Source « Web Site » ;
+   utilisateur/équipe assignés, liste cible et double opt-in au choix.
+2. Copier la clé API de l'enregistrement dans `contact-relay/.env`
+   (modèle : `contact-relay/.env.example`, fichier non versionné).
+3. `docker compose up -d --build`, puis vérifier :
+   `docker logs endoriumspace-contact` affiche « prospect créé » à chaque envoi.
+
+Tests du relais : `cd contact-relay && npm test`.
 
 Recharger ensuite Caddy (`caddy reload`, ou
 `docker exec <caddy> caddy reload --config /etc/caddy/Caddyfile`). Pour publier
