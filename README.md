@@ -226,6 +226,25 @@ Côté EspoCRM, une seule fois :
 3. `docker compose up -d --build`, puis vérifier :
    `docker logs endoriumspace-contact` affiche « prospect créé » à chaque envoi.
 
+**Site servi par Caddy en `file_server`** (cas de la VM endorium.space) :
+nginx n'est pas utilisé, c'est Caddy qui transmet `/api/contact`.
+1. Secrets **hors du dossier servi** : `/opt/endorium/contact-relay.env`
+   (droits 600), même contenu que `.env.example`.
+2. `docker compose -p endoriumspace-contact -f contact-relay/compose.yml up -d --build`
+   (variables `CONTACT_ENV`, `CADDY_NETWORK` si les valeurs par défaut ne
+   conviennent pas).
+3. Dans le bloc `endorium.space` du Caddyfile, puis `caddy reload` :
+
+```
+handle /api/contact {
+    request_body {
+        max_size 16KB
+    }
+    reverse_proxy endoriumspace-contact:8080
+}
+```
+   et ajouter `contact-relay` à la liste `hide` du `file_server`.
+
 Tests du relais : `cd contact-relay && npm test`.
 
 Recharger ensuite Caddy (`caddy reload`, ou
