@@ -514,7 +514,33 @@ cp licence.jws /app/data/license.jws
             <a class="btn btn--primary btn--lg" href="#deploy">Démarrer en Community</a>
             <a class="btn btn--lg btn--ghost" href="mailto:contact@endorium.space">Contacter l'équipe</a>
           </div>
-          <p class="disclaimer">Écrivez-nous à <a href="mailto:contact@endorium.space">contact@endorium.space</a>.</p>
+          <p class="disclaimer">Écrivez-nous à <a href="mailto:contact@endorium.space">contact@endorium.space</a>, ou utilisez le formulaire ci-dessous.</p>
+
+          <form class="card contact-form" id="contactForm" novalidate>
+            <div class="cf-grid">
+              <label class="cf-field"><span>Prénom</span><input name="firstName" autocomplete="given-name" maxlength="100"></label>
+              <label class="cf-field"><span>Nom <b aria-hidden="true">*</b></span><input name="lastName" autocomplete="family-name" maxlength="100" required></label>
+              <label class="cf-field"><span>E-mail professionnel <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label class="cf-field"><span>Téléphone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+              <label class="cf-field"><span>Société</span><input name="company" autocomplete="organization" maxlength="150"></label>
+              <label class="cf-field"><span>Votre demande</span>
+                <select name="need">
+                  <option value="demo">Démonstration Enterprise</option>
+                  <option value="devis">Devis / tarifs</option>
+                  <option value="essai">Essai 30 jours</option>
+                  <option value="partenaire">Devenir partenaire</option>
+                  <option value="autre">Autre demande</option>
+                </select>
+              </label>
+              <label class="cf-field cf-wide"><span>Message <b aria-hidden="true">*</b></span><textarea name="message" rows="5" maxlength="4000" required placeholder="Contexte, nombre de cibles et d'utilisateurs, échéance…"></textarea></label>
+              <label class="cf-hp" aria-hidden="true">Ne pas remplir <input name="website" tabindex="-1" autocomplete="off"></label>
+              <label class="cf-check cf-wide"><input type="checkbox" name="consent" required> <span>J'accepte que mes données soient utilisées pour répondre à ma demande et me recontacter, comme décrit dans la <a href="legal/#/confidentialite">politique de confidentialité</a>. <b aria-hidden="true">*</b></span></label>
+            </div>
+            <div class="cf-actions">
+              <button class="btn btn--primary" type="submit">Envoyer la demande</button>
+              <p class="cf-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -565,5 +591,6 @@ cp licence.jws /app/data/license.jws
 
   <script src="main.js"></script>
   <script src="assets/sizing.js"></script>
+  <script src="assets/contact.js"></script>
 </body>
 </html>

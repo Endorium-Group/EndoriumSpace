@@ -1,0 +1,18 @@
+# Relais de contact pour un site servi par Caddy en file_server (VM endorium.space).
+# Le conteneur rejoint le réseau Docker de Caddy, qui lui transmet /api/contact.
+#   docker compose -p endoriumspace-contact -f contact-relay/compose.yml up -d --build
+# Variables : CONTACT_ENV (fichier de secrets, HORS du dossier servi par Caddy)
+#             CADDY_NETWORK (réseau de Caddy, voir `docker network ls`).
+services:
+  endoriumspace-contact:
+    build: .
+    image: endoriumspace-contact:latest
+    container_name: endoriumspace-contact
+    restart: unless-stopped
+    env_file: ${CONTACT_ENV:-/opt/endorium/contact-relay.env}
+    networks: [caddy]
+
+networks:
+  caddy:
+    external: true
+    name: ${CADDY_NETWORK:-endorium_default}

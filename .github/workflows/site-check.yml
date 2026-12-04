@@ -20,3 +20,5 @@ jobs:
           node-version: 22
       - name: Pages générées à jour
         run: node scripts/build.mjs --check
+      - name: Tests du relais de contact
+        run: cd contact-relay && npm test

@@ -12,3 +12,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Secrets du relais de contact
+contact-relay/.env
