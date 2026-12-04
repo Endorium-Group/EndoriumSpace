@@ -12,6 +12,8 @@ Les postes et serveurs Windows s'ouvrent de deux façons :
 
 Le bastion confie la connexion à une passerelle RDP interne (`rdpgate`, conteneur séparé, écrite sans dépendance tierce). Elle ouvre la session avec le compte du **coffre** et ne renvoie au navigateur que l'image du bureau. Le mot de passe n'arrive jamais sur le poste.
 
+La passerelle se déploie avec le bastion : en Docker, avec le fichier compose RDP fourni avec l'édition Enterprise ; sur Kubernetes, avec `rdpgate.enabled: true` dans le chart Helm (depuis la 1.1.3, voir [Kubernetes](#/kubernetes)).
+
 Pour l'activer sur une ressource RDP : cocher **Ouvrir dans le navigateur** dans son profil RDP et renseigner le compte dans le coffre.
 
 Prise en charge : TLS (vérification stricte, empreinte `sha256:` épinglée, ou ignorée en laboratoire), NLA (CredSSP / NTLMv2), clavier international, curseur distant, redimensionnement de la fenêtre, reconnexion automatique après une coupure réseau, reprise de la session si l'onglet se ferme par accident (60 s). Qualité d'image et images par seconde se règlent par ressource.

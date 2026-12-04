@@ -145,6 +145,23 @@ secrets:
 <h2>Partage de fichiers</h2>
 <p>Activé par défaut (<code>fileshare.enabled</code>). Le chart déploie le service dans un <strong>Deployment séparé</strong>, avec son propre PVC, sans privilège, système de fichiers en lecture seule, sans jeton de compte de service, et une <strong>NetworkPolicy</strong> qui n'admet que le pod du bastion et interdit toute sortie. La clé des tickets est générée à la première installation et conservée entre les mises à jour.</p>
 <table><thead><tr><th>Valeur</th><th>Défaut</th><th>Rôle</th></tr></thead><tbody><tr><td><code>fileshare.quotaMb</code></td><td><code>10240</code></td><td>Quota par lecteur utilisateur.</td></tr><tr><td><code>fileshare.maxUploadMb</code></td><td><code>2048</code></td><td>Taille maximale d'un fichier.</td></tr><tr><td><code>fileshare.persistence.size</code></td><td><code>20Gi</code></td><td>Taille du volume du service.</td></tr></tbody></table>
+<h2>RDP dans le navigateur (Enterprise)</h2>
+<p>Depuis la version 1.1.3, le chart déploie aussi la passerelle RDP, désactivée par défaut :</p>
+<pre><code>rdpgate:
+  enabled: true</code></pre>
+<p>Elle tourne dans un <strong>Deployment séparé</strong> (<code>&lt;release&gt;-endoriumfort-rdpgate</code>, image <code>ghcr.io/endorium-group/endoriumfort-rdpgate</code>), sans privilège, système de fichiers en lecture seule, avec un PVC pour son journal chaîné et une <strong>NetworkPolicy</strong> qui n'admet que le pod du bastion (la sortie reste ouverte pour joindre les serveurs RDP). La clé partagée est générée une fois et conservée. <code>rdpgate.maxSessions</code>, <code>rdpgate.fps</code> et <code>rdpgate.jpegQuality</code> plafonnent les sessions et l'image. Voir <a href="../../docs/rdp-navigateur/">RDP dans le navigateur</a>.</p>
+<h2>Accès direct aux applications</h2>
+<p>La passerelle d'applications se déploie de la même façon, désactivée par défaut :</p>
+<pre><code>appgate:
+  enabled: true
+  domain: apps.example.com
+ingress:
+  enabled: true
+  tls:
+    - secretName: apps-wildcard-tls   # *.apps.example.com
+      hosts: ['*.apps.example.com']</code></pre>
+<ul><li>un enregistrement DNS joker <code>*.apps.example.com</code> vers l'ingress, et un certificat joker (dans <code>ingress.tls</code>, par exemple cert-manager en DNS-01, ou importé dans <em>Administration › Accès applicatif</em>) ;</li><li><code>appgate.ingress.enabled</code> (vrai par défaut) ajoute l'hôte <code>*.&lt;domaine&gt;</code> à l'ingress du bastion ;</li><li>même durcissement que la passerelle RDP ; <code>appgate.tlsSkipVerify</code> accepte des applications à certificat auto-signé.</li></ul>
+<p>Voir <a href="../../docs/acces-direct/">Accès direct aux applications</a>.</p>
 <h2>Volumes</h2>
 <table><thead><tr><th>Valeur</th><th>Défaut</th><th>Contenu</th></tr></thead><tbody><tr><td><code>persistence.data.size</code></td><td><code>2Gi</code></td><td>Base SQLite, journal d'audit.</td></tr><tr><td><code>fileshare.persistence.size</code></td><td><code>20Gi</code></td><td>Lecteurs de fichiers.</td></tr></tbody></table>
 <p>Les deux volumes sont en <code>ReadWriteOnce</code> : sauvegardez-les par snapshot de votre classe de stockage, ou voir <a href="../../docs/sauvegarde/">Sauvegarde</a>.</p>

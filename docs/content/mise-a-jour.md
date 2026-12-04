@@ -21,7 +21,9 @@ ghcr.io/endorium-group/endoriumfort:<version>
 ghcr.io/endorium-group/endoriumfort-files:<version>
 ```
 
-Le bastion et le service de partage de fichiers se mettent à jour **ensemble, à la même version** : ils partagent le format des tickets d'accès.
+Le bastion et le service de partage de fichiers se mettent à jour **ensemble, à la même version** : ils partagent le format des tickets d'accès. En Enterprise, il en va de même pour la passerelle RDP (`endoriumfort-rdpgate`) et la passerelle d'applications (`endoriumfort-appgate`).
+
+En Enterprise hors registre, l'archive signée de l'image est **remise par l'éditeur** ; la page des versions ne publie que son empreinte et sa signature. Vérifiez-la avec `cosign verify-blob` avant `docker load`.
 
 ## Docker compose
 

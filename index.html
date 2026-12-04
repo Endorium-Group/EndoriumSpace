@@ -319,12 +319,12 @@
           <span class="eyebrow">Souveraineté &amp; air-gap</span>
           <h2>Vos accès ne quittent jamais votre périmètre</h2>
           <p>EndoriumFort fonctionne entièrement sur votre infrastructure, sans dépendance à un service cloud tiers et sans télémétrie imposée. Les licences Enterprise se vérifient <strong>hors-ligne</strong>, ce qui rend le produit utilisable dans des environnements totalement isolés.</p>
-          <p>La diffusion Enterprise peut se faire par <strong>tarball signé</strong> (<code>docker load</code> + vérification de signature), idéale pour les réseaux air-gap et les secteurs souverains.</p>
+          <p>La diffusion Enterprise peut se faire par <strong>archive signée</strong>, remise par l'éditeur (vérification de la signature, puis <code>docker load</code>), idéale pour les réseaux air-gap et les secteurs souverains.</p>
         </div>
         <div class="code" role="img" aria-label="Exemple de vérification hors-ligne">
-<span class="c"># Air-gap : charger l'image depuis un tarball signé</span>
+<span class="c"># Air-gap : vérifier l'archive signée, puis charger l'image</span>
+cosign verify-blob --bundle endoriumfort-ee.tar.gz.bundle.json ... endoriumfort-ee.tar.gz
 docker load &lt; endoriumfort-ee.tar.gz
-cosign verify-blob --signature ...  endoriumfort-ee.tar.gz
 
 <span class="c"># Licence vérifiée localement, sans aucun appel réseau</span>
 <span class="t">[license]</span> tier=enterprise state=valid offline=true
@@ -444,20 +444,22 @@ docker run -d --name endoriumfort \
           <div class="deploy-panel" data-panel="helm" hidden>
             <div class="code">
 <span class="c"># Déploiement Kubernetes via Helm</span>
-helm repo add endoriumfort https://charts.endoriumfort.example
-helm install endoriumfort endoriumfort/endoriumfort \
-  --namespace endoriumfort --create-namespace
+helm install ef oci://ghcr.io/endorium-group/charts/endoriumfort \
+  --version &lt;X.Y.Z&gt; \
+  --namespace endoriumfort --create-namespace \
+  -f mes-valeurs.yaml
             </div>
           </div>
           <div class="deploy-panel" data-panel="airgap" hidden>
             <div class="code">
-<span class="c"># Environnement isolé : image + licence hors-ligne</span>
+<span class="c"># Environnement isolé : archive remise par l'éditeur + licence hors-ligne</span>
+cosign verify-blob --bundle endoriumfort-ee-&lt;version&gt;.tar.gz.bundle.json ... endoriumfort-ee-&lt;version&gt;.tar.gz
 docker load &lt; endoriumfort-ee-&lt;version&gt;.tar.gz
 cp licence.jws /app/data/license.jws
 <span class="c"># La licence se vérifie localement, aucun appel réseau requis.</span>
             </div>
           </div>
-          <p class="center" style="margin-top:18px; font-size:13.5px; color:var(--muted);">Les URL de registre/chart ci-dessus sont des exemples — voir la documentation du dépôt.</p>
+          <p class="center" style="margin-top:18px; font-size:13.5px; color:var(--muted);">Détails, valeurs du chart et vérification des signatures : voir la <a href="docs/">documentation</a>.</p>
         </div>
       </div>
     </section>
