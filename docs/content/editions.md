@@ -34,6 +34,17 @@ L'édition Enterprise s'adresse aux organisations qui exploitent un bastion en p
 - l'**exploitation à grande échelle** : sites distants reliés par des [relais](#/relais), haute disponibilité, intégration au SOC ;
 - le **support** de l'éditeur.
 
+La licence se décline en plusieurs offres, toutes sur devis, sans coût par serveur et avec des relais illimités :
+
+| Offre | Pour qui | En plus de la Community |
+|---|---|---|
+| **Pro** | PME | RDP et VNC, Kubernetes, agent, enregistrement des sessions, gouvernance juste-à-temps, relais, SIEM et ITSM |
+| **Enterprise** | ETI | tout Pro, plus SSO et annuaire, haute disponibilité, détection ITDR, preuves signées, proxy PostgreSQL, secrets dynamiques, fonctions avancées des lecteurs et des applications web, version à support long |
+| **Enterprise Illimité** | industrie, télémaintenance | tout Enterprise, sans limite d'utilisateurs |
+| **Workspace Cabinet** | cabinets de 5 à 50 personnes | le portail Workspace avec postes et applications Windows, lecteur sur le poste, versions et bouclier anti-rançongiciel, connexion automatique, relais et SSO ; aussi en option sur Pro et Enterprise |
+
+Le détail capacité par capacité est sur la [page d'accueil](../#editions).
+
 **Versions maintenues** : toutes les offres reçoivent la dernière version et ses correctifs de sécurité ; en Enterprise, une version à support long est désignée chaque année et reçoit des correctifs de sécurité pendant 5 ans. État des services : [status.endorium.space](https://status.endorium.space).
 
 Elle se déploie hors-ligne, sans serveur de licence ni appel extérieur : elle convient aux environnements isolés. Arrivée à expiration, sa licence désactive les fonctions Enterprise sans toucher au socle.
