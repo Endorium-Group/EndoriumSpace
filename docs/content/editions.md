@@ -6,7 +6,7 @@ EndoriumFort suit un modèle **open-core** : un socle au code public et auditabl
 
 - **Code public**, lisible et auditable : [Endorium-Group/EndoriumFort-CE](https://github.com/Endorium-Group/EndoriumFort-CE).
 - Se construit et fonctionne **seule**, sans licence ni connexion à un service tiers.
-- Couvre tout ce que décrit cette documentation, hors pages et sections marquées *Enterprise* : terminal SSH et transfert de fichiers, navigateur isolé, machine de rebond, accès direct aux applications, partage de fichiers, Workspace et appareils connus, coffre-fort, MFA, rôles et périmètre, règles d'accès, garde-fou de commandes, sessions en direct et observation, journal d'audit infalsifiable, rapports, API.
+- Couvre tout ce que décrit cette documentation, hors pages et sections marquées *Enterprise* : terminal SSH et transfert de fichiers, navigateur isolé, machine de rebond, accès direct aux applications, partage de fichiers, Workspace et appareils connus, coffre-fort, MFA, rôles et périmètre, règles d'accès, garde-fou de commandes, sessions en direct et observation, journal d'audit chaîné, rapports, API.
 - Un nœud, en Docker, en paquet Debian ou sur Kubernetes.
 
 ### Ce que la licence CE autorise
@@ -33,6 +33,8 @@ L'édition Enterprise s'adresse aux organisations qui exploitent un bastion en p
 - l'**enregistrement des sessions** et la production de preuves ;
 - l'**exploitation à grande échelle** : sites distants reliés par des [relais](#/relais), haute disponibilité, intégration au SOC ;
 - le **support** de l'éditeur.
+
+**Versions maintenues** : toutes les offres reçoivent la dernière version et ses correctifs de sécurité ; en Enterprise, une version à support long est désignée chaque année et reçoit des correctifs de sécurité pendant 5 ans. État des services : [status.endorium.space](https://status.endorium.space).
 
 Elle se déploie hors-ligne, sans serveur de licence ni appel extérieur : elle convient aux environnements isolés. Arrivée à expiration, sa licence désactive les fonctions Enterprise sans toucher au socle.
 

@@ -55,7 +55,7 @@ window.EFDOCS = [
   ]},
   { group: "Traçabilité", pages: [
     { slug: "audit", title: "Journal d'audit", file: "audit.md",
-      description: "Journal d'audit infalsifiable d'EndoriumFort : stockage, chaînage SHA-256 ou HMAC, vérification d'intégrité, recherche, export et événements principaux." },
+      description: "Journal d'audit chaîné d'EndoriumFort : stockage, chaînage SHA-256 ou HMAC, vérification d'intégrité, recherche, export et événements principaux." },
     { slug: "rapports", title: "Rapports", file: "rapports.md",
       description: "Rapports d'activité EndoriumFort : sessions, connexions et commandes bloquées par jour, mois, trimestre ou année, comparés à la période précédente, export CSV." }
   ]},

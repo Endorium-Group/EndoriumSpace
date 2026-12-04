@@ -93,6 +93,38 @@ Activé par défaut (`fileshare.enabled`). Le chart déploie le service dans un 
 | `fileshare.maxUploadMb` | `2048` | Taille maximale d'un fichier. |
 | `fileshare.persistence.size` | `20Gi` | Taille du volume du service. |
 
+## RDP dans le navigateur (Enterprise)
+
+Depuis la version 1.1.3, le chart déploie aussi la passerelle RDP, désactivée par défaut :
+
+```
+rdpgate:
+  enabled: true
+```
+
+Elle tourne dans un **Deployment séparé** (`<release>-endoriumfort-rdpgate`, image `ghcr.io/endorium-group/endoriumfort-rdpgate`), sans privilège, système de fichiers en lecture seule, avec un PVC pour son journal chaîné et une **NetworkPolicy** qui n'admet que le pod du bastion (la sortie reste ouverte pour joindre les serveurs RDP). La clé partagée est générée une fois et conservée. `rdpgate.maxSessions`, `rdpgate.fps` et `rdpgate.jpegQuality` plafonnent les sessions et l'image. Voir [RDP dans le navigateur](#/rdp-navigateur).
+
+## Accès direct aux applications
+
+La passerelle d'applications se déploie de la même façon, désactivée par défaut :
+
+```
+appgate:
+  enabled: true
+  domain: apps.example.com
+ingress:
+  enabled: true
+  tls:
+    - secretName: apps-wildcard-tls   # *.apps.example.com
+      hosts: ['*.apps.example.com']
+```
+
+- un enregistrement DNS joker `*.apps.example.com` vers l'ingress, et un certificat joker (dans `ingress.tls`, par exemple cert-manager en DNS-01, ou importé dans *Administration › Accès applicatif*) ;
+- `appgate.ingress.enabled` (vrai par défaut) ajoute l'hôte `*.<domaine>` à l'ingress du bastion ;
+- même durcissement que la passerelle RDP ; `appgate.tlsSkipVerify` accepte des applications à certificat auto-signé.
+
+Voir [Accès direct aux applications](#/acces-direct).
+
 ## Volumes
 
 | Valeur | Défaut | Contenu |

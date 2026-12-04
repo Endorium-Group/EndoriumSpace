@@ -98,7 +98,8 @@
 <p>En production, préférez un <strong>numéro de version</strong> à <code>latest</code>, pour décider vous-même quand mettre à jour :</p>
 <pre><code>ghcr.io/endorium-group/endoriumfort:&lt;version&gt;
 ghcr.io/endorium-group/endoriumfort-files:&lt;version&gt;</code></pre>
-<p>Le bastion et le service de partage de fichiers se mettent à jour <strong>ensemble, à la même version</strong> : ils partagent le format des tickets d'accès.</p>
+<p>Le bastion et le service de partage de fichiers se mettent à jour <strong>ensemble, à la même version</strong> : ils partagent le format des tickets d'accès. En Enterprise, il en va de même pour la passerelle RDP (<code>endoriumfort-rdpgate</code>) et la passerelle d'applications (<code>endoriumfort-appgate</code>).</p>
+<p>En Enterprise hors registre, l'archive signée de l'image est <strong>remise par l'éditeur</strong> ; la page des versions ne publie que son empreinte et sa signature. Vérifiez-la avec <code>cosign verify-blob</code> avant <code>docker load</code>.</p>
 <h2>Docker compose</h2>
 <p>Changez <code>DOCKER_TAG</code> dans <code>.env</code>, puis :</p>
 <pre><code>docker compose pull

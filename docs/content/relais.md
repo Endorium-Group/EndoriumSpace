@@ -24,7 +24,7 @@ Trois formes, au choix de la personne sur place :
 
 | Forme | Pour qui |
 |---|---|
-| **Image pour mini PC** | Un boîtier dédié : on écrit l'image sur une clé USB ou le disque (balenaEtcher, Rufus), on branche, on allume. *Secure Boot* compatible ; mises à jour de sécurité automatiques. |
+| **Image pour mini PC** | Un boîtier dédié : on écrit l'image sur une clé USB ou le disque (balenaEtcher, Rufus), on branche, on allume. L'image est **remise par votre fournisseur EndoriumFort** (la page des versions ne publie que son empreinte `.sha256`, à vérifier avec `sha256sum -c`). *Secure Boot* compatible ; mises à jour de sécurité automatiques. |
 | **Paquet Synology (DSM 7)** | Un NAS déjà en place : installation manuelle du `.spk`, l'assistant demande le bastion, le code et les cibles. |
 | **Docker** | Une machine qui fait déjà tourner Docker : `ghcr.io/endorium-group/endoriumfort-relay`. |
 

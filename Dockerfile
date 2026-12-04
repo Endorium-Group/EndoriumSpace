@@ -11,6 +11,7 @@ COPY assets/     /usr/share/nginx/html/assets/
 COPY docs/       /usr/share/nginx/html/docs/
 COPY community/  /usr/share/nginx/html/community/
 COPY legal/      /usr/share/nginx/html/legal/
+COPY .well-known/ /usr/share/nginx/html/.well-known/
 
 # nginx:alpine écoute déjà sur le port 80 et sert /usr/share/nginx/html.
 EXPOSE 80

@@ -42,6 +42,7 @@ EndoriumSpace/
 ├── styles.css          système de design (clair + sombre)
 ├── main.js             thème, menu mobile, onglets, copie, animations
 ├── robots.txt          déclare le sitemap
+├── .well-known/security.txt  contact sécurité (RFC 9116)
 ├── sitemap.xml         URL de référence (généré)
 ├── assets/
 │   ├── logo-*.png      logos repris du produit
@@ -277,6 +278,18 @@ juridiquement si elles sont enfreintes.
   certifications.
 - **Conformité** — écrire « conçu pour s'aligner » ou « prêt pour l'audit »,
   jamais « certifié » : aucun audit tiers n'a été réalisé à ce jour.
+- **Pas de faux label** — ne pas écrire « conforme NIS 2 », « qualifié », « visa
+  ANSSI » ni afficher un logo d'organisme : NIS 2, ISO 27001, SOC 2 et PCI DSS
+  s'appliquent à une organisation, pas à un logiciel. Les référentiels se citent
+  par leur document (« Guide d'hygiène ANSSI · PA-022 »), pas par l'agence.
+  « Évaluation CSPN en cours » seulement une fois le contrat avec le CESTI signé.
+- **Ne pas promettre ce que le produit ne fait pas** : pas de « chiffrement de la
+  base au repos » (la base n'est pas chiffrée par l'application), « journal
+  chaîné, altération détectable » plutôt qu'« infalsifiable ».
+- **Feuille de route de conformité** (présentation v1.2) : CSPN « visée » pour le
+  socle bastion, jamais « certifié » ; CRA : signalement depuis le 11/09/2026,
+  marquage CE au 11/12/2027 ; NIS 2 : transposition française (loi Résilience)
+  adoptée par l'Assemblée le 17/11/2026, pas encore promulguée.
 - **Aucun secret réel** dans les exemples de code.
 
 ---
@@ -295,3 +308,4 @@ Le site est en français. Pour l'anglais : dupliquer `index.html` en
 | Produit (Community Edition) | [Endorium-Group/EndoriumFort-CE](https://github.com/Endorium-Group/EndoriumFort-CE) |
 | Documentation produit | [docs/index.md](https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/docs/index.md) |
 | Site en production | [endorium.space](https://endorium.space) |
+| Page de statut | [status.endorium.space](https://status.endorium.space) ([Endorium-Group/EndoriumStatus](https://github.com/Endorium-Group/EndoriumStatus)) |

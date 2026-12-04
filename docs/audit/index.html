@@ -5,10 +5,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Journal d'audit — Documentation EndoriumFort</title>
-  <meta name="description" content="Journal d'audit infalsifiable d'EndoriumFort : stockage, chaînage SHA-256 ou HMAC, vérification d'intégrité, recherche, export et événements principaux." />
+  <meta name="description" content="Journal d'audit chaîné d'EndoriumFort : stockage, chaînage SHA-256 ou HMAC, vérification d'intégrité, recherche, export et événements principaux." />
   <link rel="canonical" href="https://endorium.space/docs/audit/" />
   <meta property="og:title" content="Journal d'audit — Documentation EndoriumFort" />
-  <meta property="og:description" content="Journal d'audit infalsifiable d'EndoriumFort : stockage, chaînage SHA-256 ou HMAC, vérification d'intégrité, recherche, export et événements principaux." />
+  <meta property="og:description" content="Journal d'audit chaîné d'EndoriumFort : stockage, chaînage SHA-256 ou HMAC, vérification d'intégrité, recherche, export et événements principaux." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://endorium.space/docs/audit/" />
   <meta property="og:image" content="https://endorium.space/assets/logo-full-blue.png" />
@@ -89,7 +89,7 @@
     <main class="content">
       <article class="content-inner md" id="content">
 <h1>Journal d'audit</h1>
-<p>EndoriumFort écrit chaque événement de sécurité — connexions, sessions, transferts, administration, refus — dans un <strong>journal infalsifiable</strong>. Il est consultable dans la section <strong>Journal</strong> par les administrateurs et les auditeurs.</p>
+<p>EndoriumFort écrit chaque événement de sécurité — connexions, sessions, transferts, administration, refus — dans un <strong>journal chaîné</strong>, dont toute altération est détectable. Il est consultable dans la section <strong>Journal</strong> par les administrateurs et les auditeurs.</p>
 <h2>Où il est stocké</h2>
 <p>Le journal est un fichier JSONL (un événement JSON par ligne), <code>audit-log.jsonl</code>, dans le volume de données (<code>/app/data</code> en Docker, <code>/var/lib/endoriumfort</code> en paquet Debian). Il est indépendant de la base : la base peut être en PostgreSQL, le journal reste sur le volume.</p>
 <p>Chaque ligne porte :</p>

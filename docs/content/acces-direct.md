@@ -30,7 +30,7 @@ Le domaine d'applications ne doit pas être un parent du nom de la console (cons
 
 ## Mise en place
 
-1. Dans `.env` : `ENDORIUMFORT_APPGATE_SECRET=<openssl rand -hex 32>` et `COMPOSE_PROFILES=apps`, puis `docker compose up -d`.
+1. En Docker, dans `.env` : `ENDORIUMFORT_APPGATE_SECRET=<openssl rand -hex 32>` et `COMPOSE_PROFILES=apps`, puis `docker compose up -d`. Sur Kubernetes : `appgate.enabled: true` et `appgate.domain` dans le chart Helm (depuis la 1.1.3, voir [Kubernetes](#/kubernetes)).
 2. **Administration › Accès applicatif** : saisissez le domaine. La page vérifie le DNS (et donne l'enregistrement `CNAME` à créer), le certificat joker (importable en PEM, échéance surveillée chaque jour), et l'état de chaque application publiée.
 3. Sur la ressource : **Mode d'accès web** = *Accès direct*, et un sous-domaine.
 
