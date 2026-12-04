@@ -34,6 +34,8 @@ L'édition Enterprise s'adresse aux organisations qui exploitent un bastion en p
 - l'**exploitation à grande échelle** : sites distants reliés par des [relais](#/relais), haute disponibilité, intégration au SOC ;
 - le **support** de l'éditeur.
 
+**Versions maintenues** : toutes les offres reçoivent la dernière version et ses correctifs de sécurité ; en Enterprise, une version à support long est désignée chaque année et reçoit des correctifs de sécurité pendant 5 ans. État des services : [status.endorium.space](https://status.endorium.space).
+
 Elle se déploie hors-ligne, sans serveur de licence ni appel extérieur : elle convient aux environnements isolés. Arrivée à expiration, sa licence désactive les fonctions Enterprise sans toucher au socle.
 
 Dans la console CE, les sections Enterprise apparaissent avec un cadenas : elles indiquent ce qu'elles apportent, sans rien débloquer.

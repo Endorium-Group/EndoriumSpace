@@ -286,6 +286,10 @@ juridiquement si elles sont enfreintes.
 - **Ne pas promettre ce que le produit ne fait pas** : pas de « chiffrement de la
   base au repos » (la base n'est pas chiffrée par l'application), « journal
   chaîné, altération détectable » plutôt qu'« infalsifiable ».
+- **Feuille de route de conformité** (présentation v1.2) : CSPN « visée » pour le
+  socle bastion, jamais « certifié » ; CRA : signalement depuis le 11/09/2026,
+  marquage CE au 11/12/2027 ; NIS 2 : transposition française (loi Résilience)
+  adoptée par l'Assemblée le 17/11/2026, pas encore promulguée.
 - **Aucun secret réel** dans les exemples de code.
 
 ---
@@ -304,3 +308,4 @@ Le site est en français. Pour l'anglais : dupliquer `index.html` en
 | Produit (Community Edition) | [Endorium-Group/EndoriumFort-CE](https://github.com/Endorium-Group/EndoriumFort-CE) |
 | Documentation produit | [docs/index.md](https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/docs/index.md) |
 | Site en production | [endorium.space](https://endorium.space) |
+| Page de statut | [status.endorium.space](https://status.endorium.space) ([Endorium-Group/EndoriumStatus](https://github.com/Endorium-Group/EndoriumStatus)) |
