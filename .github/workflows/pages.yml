@@ -23,9 +23,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Endorium Workspace (portal, view-only documents, file traceability) is on
-  # dev until the next release: pin this back to that tag once it is cut.
-  EE_REF: ${{ inputs.ee_ref || 'dev' }}
+  # The demo shows a released version: bump this tag with each release (the
+  # simulated bastion reports the VERSION file of this checkout).
+  EE_REF: ${{ inputs.ee_ref || 'v1.1.3' }}
 
 jobs:
   build:
@@ -47,6 +47,7 @@ jobs:
           ref: ${{ env.EE_REF }}
           token: ${{ secrets.EF_SOURCE_TOKEN }}
           path: _ee
+          # Cone mode: frontend/ plus the root files (VERSION).
           sparse-checkout: frontend
           persist-credentials: false
 

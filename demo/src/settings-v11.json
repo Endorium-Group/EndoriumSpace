@@ -1,0 +1,217 @@
+[
+ {
+  "key": "ENDORIUMFORT_APPS_DOMAIN",
+  "group": "apps",
+  "subgroup": "general",
+  "kind": "string",
+  "label": "Applications domain",
+  "hint": "Each direct-access application opens on <subdomain>.<this domain>. Needs a wildcard DNS record and certificate; empty turns direct access off.",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_APPS_TLS_MODE",
+  "group": "apps",
+  "subgroup": "general",
+  "kind": "enum",
+  "label": "HTTPS for applications",
+  "hint": "bastion: the bastion serves the certificate (imported wildcard, or the console's). upstream: a reverse proxy in front of the bastion terminates TLS.",
+  "default": "bastion",
+  "enumValues": [
+   "bastion",
+   "upstream"
+  ]
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_DNS_ENABLED",
+  "group": "acme",
+  "subgroup": "general",
+  "kind": "bool",
+  "label": "Automatic certificate",
+  "hint": "Issue and renew the *.<applications domain> certificate with ACME (DNS-01 challenge).",
+  "default": "false"
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_DIRECTORY",
+  "group": "acme",
+  "subgroup": "general",
+  "kind": "url",
+  "label": "ACME directory",
+  "hint": "Let's Encrypt by default; its staging directory (acme-staging-v02) for trials.",
+  "default": "https://acme-v02.api.letsencrypt.org/directory"
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_EMAIL",
+  "group": "acme",
+  "subgroup": "general",
+  "kind": "string",
+  "label": "Contact email",
+  "hint": "Sent to the certificate authority for expiry notices.",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_DNS_PROVIDER",
+  "group": "acme",
+  "subgroup": "general",
+  "kind": "enum",
+  "label": "DNS provider",
+  "hint": "Where the applications domain's DNS zone is hosted.",
+  "default": "",
+  "enumValues": [
+   "",
+   "cloudflare",
+   "ovh",
+   "gandi",
+   "infomaniak",
+   "route53",
+   "rfc2136"
+  ]
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_DNS_ZONE",
+  "group": "acme",
+  "subgroup": "general",
+  "kind": "string",
+  "label": "DNS zone",
+  "hint": "Optional: the zone holding the domain (found automatically otherwise).",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_PROPAGATION_SECONDS",
+  "group": "acme",
+  "subgroup": "general",
+  "kind": "int",
+  "label": "DNS propagation wait",
+  "hint": "Longest wait, in seconds, for the challenge record to show before asking the authority.",
+  "default": "60",
+  "min": 0,
+  "max": 900
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_RENEW_DAYS",
+  "group": "acme",
+  "subgroup": "general",
+  "kind": "int",
+  "label": "Renew before expiry",
+  "hint": "Days left at which the certificate is renewed.",
+  "default": "30",
+  "min": 7,
+  "max": 60
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_DNS_API_TOKEN",
+  "group": "acme",
+  "subgroup": "token",
+  "kind": "secret",
+  "label": "API token",
+  "hint": "Cloudflare (Zone.DNS edit), Gandi (personal access token) or Infomaniak (domain scope).",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_OVH_ENDPOINT",
+  "group": "acme",
+  "subgroup": "ovh",
+  "kind": "enum",
+  "label": "OVH API",
+  "hint": "Region of the OVHcloud account.",
+  "default": "ovh-eu",
+  "enumValues": [
+   "ovh-eu",
+   "ovh-ca",
+   "ovh-us"
+  ]
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_OVH_APPLICATION_KEY",
+  "group": "acme",
+  "subgroup": "ovh",
+  "kind": "string",
+  "label": "Application key",
+  "hint": "",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_OVH_APPLICATION_SECRET",
+  "group": "acme",
+  "subgroup": "ovh",
+  "kind": "secret",
+  "label": "Application secret",
+  "hint": "",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_OVH_CONSUMER_KEY",
+  "group": "acme",
+  "subgroup": "ovh",
+  "kind": "secret",
+  "label": "Consumer key",
+  "hint": "Rights: GET/POST/DELETE on /domain/zone/<zone>/*.",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_AWS_ACCESS_KEY_ID",
+  "group": "acme",
+  "subgroup": "route53",
+  "kind": "string",
+  "label": "Access key ID",
+  "hint": "IAM rights: route53:ListHostedZonesByName, ListResourceRecordSets, ChangeResourceRecordSets.",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_AWS_SECRET_ACCESS_KEY",
+  "group": "acme",
+  "subgroup": "route53",
+  "kind": "secret",
+  "label": "Secret access key",
+  "hint": "",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_AWS_HOSTED_ZONE_ID",
+  "group": "acme",
+  "subgroup": "route53",
+  "kind": "string",
+  "label": "Hosted zone ID",
+  "hint": "Optional: found from the domain otherwise.",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_RFC2136_SERVER",
+  "group": "acme",
+  "subgroup": "rfc2136",
+  "kind": "string",
+  "label": "DNS server",
+  "hint": "Primary server accepting dynamic updates: host or host:port.",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_RFC2136_TSIG_KEY_NAME",
+  "group": "acme",
+  "subgroup": "rfc2136",
+  "kind": "string",
+  "label": "TSIG key name",
+  "hint": "",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_RFC2136_TSIG_SECRET",
+  "group": "acme",
+  "subgroup": "rfc2136",
+  "kind": "secret",
+  "label": "TSIG secret",
+  "hint": "Base64, as in the server's key statement.",
+  "default": ""
+ },
+ {
+  "key": "ENDORIUMFORT_ACME_RFC2136_TSIG_ALGORITHM",
+  "group": "acme",
+  "subgroup": "rfc2136",
+  "kind": "enum",
+  "label": "TSIG algorithm",
+  "hint": "",
+  "default": "hmac-sha256",
+  "enumValues": [
+   "hmac-sha256",
+   "hmac-sha512"
+  ]
+ }
+]

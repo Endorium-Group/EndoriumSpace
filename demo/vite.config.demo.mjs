@@ -39,6 +39,8 @@ function demo() {
 
 export default defineConfig({
   base,
+  // The release the console comes from, reported by the simulated bastion.
+  define: { __EF_DEMO_VERSION__: JSON.stringify(process.env.DEMO_VERSION || '') },
   plugins: [demo(), react()],
   resolve: { alias: { '@pro': proEntry } },
   build: { outDir: process.env.DEMO_OUT || 'dist-demo', emptyOutDir: true }

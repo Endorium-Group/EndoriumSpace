@@ -132,6 +132,8 @@ demo/
 ├── src/workspace.js     # portail Workspace, aperçu filigrané, journal par fichier
 ├── src/jumphost.js      # machine de rebond : pages dessinées, liste blanche, dossier de session, drives
 ├── src/recent.js        # réglages RDP navigateur/RemoteApp et accès direct posés sur des ressources
+├── src/v11.js           # apports 1.0.57 → 1.1 : relais, agents, accès applications, ITDR, jetons, appareils
+├── src/settings-v11.json # réglages ajoutés depuis la capture (domaine des applications, ACME)
 ├── src/fixtures.json    # réponses enregistrées depuis un vrai bastion Enterprise
 ├── capture/             # régénère fixtures.json (voir capture/README.md)
 ├── vite.config.demo.mjs # build du frontend pour la démo (sources produit non modifiées)
@@ -154,19 +156,27 @@ demo/
 - Montré par les réglages des ressources (`demo/src/recent.js`) : RDP dans le navigateur et
   application publiée (`win-rds-01`), accès direct avec connexion automatique et règles de
   transfert (`grafana`) ; leur ouverture affiche un message.
-- Rejoué tel qu'enregistré : SSO, LDAP, SCIM, SIEM/ITSM, relais, cluster, ITDR, centre de sécurité.
+- Ajouté depuis la capture 1.0.56 (`demo/src/v11.js`, formes de réponse du serveur 1.1.3) :
+  relais EndoriumFort-PostGuard (trois sites, dont un hors ligne ; inscription par code simulée,
+  le relais « arrive » quelques secondes après, affectation, renommage, révocation), agents
+  EndoriumFort-DrawBridge, accès direct aux applications EndoriumFort-Shield (domaine, DNS,
+  certificat ACME, renouvellement), règles ITDR de référence et détections à acquitter,
+  jetons d'API personnels, navigateurs de confiance, garde SQL. Le bastion annonce la version
+  du `VERSION` de la console construite (bandeau compris).
+- Rejoué tel qu'enregistré : SSO, LDAP, SCIM, SIEM/ITSM, cluster, centre de sécurité.
 - Non simulé : navigateur isolé (RBI) hors aperçu de document et machine de rebond, VNC, RDP et
   accès direct (message explicite).
 - Données 100 % fictives ; rien ne quitte le navigateur.
 
 Build local :
 ```bash
-git clone --depth 1 --branch dev https://github.com/NergYR/EndoriumFort /tmp/ee   # accès requis
+git clone --depth 1 --branch v1.1.3 https://github.com/NergYR/EndoriumFort /tmp/ee   # accès requis
 demo/build.sh /tmp/ee ./_site/demo /demo/
 ```
 
-Après une montée de version : changer `EE_REF` dans le workflow, relancer la capture
-(`demo/capture/README.md`) et vérifier la démo.
+Après une montée de version : changer `EE_REF` dans le workflow (tag de la release), simuler
+dans `demo/src/v11.js` les nouvelles routes que la console appelle (ou relancer la capture,
+`demo/capture/README.md`) et vérifier la démo.
 
 ## Déploiement
 
