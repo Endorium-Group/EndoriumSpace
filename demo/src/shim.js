@@ -2,6 +2,7 @@
 // browser, serves the app under a sub-path, and shows the demo banner.
 import { handle } from './api.js';
 import { installWebSocket } from './shell.js';
+import { PRODUCT_VERSION } from './v11.js';
 import './banner.css';
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -116,7 +117,7 @@ function mountBanner() {
   bar.innerHTML = `
     <button type="button" class="efdemo__tag" aria-expanded="true">Démo</button>
     <div class="efdemo__body">
-      <p>Édition Enterprise, données fictives : rien ne quitte votre navigateur.</p>
+      <p>EndoriumFort Enterprise ${PRODUCT_VERSION}, données fictives : rien ne quitte votre navigateur.</p>
       <p>Connexion avec n'importe quel mot de passe : <code>admin</code>, <code>c.moreau</code> (opérateur), <code>s.lefevre</code> (auditeur) ou <code>m.durand</code> (Workspace : le portail des collaborateurs).</p>
       <p><button type="button" class="efdemo__reset">Réinitialiser</button> · <a href="${BASE.replace(/\/demo$/, '')}/">← Retour au site</a></p>
     </div>`;

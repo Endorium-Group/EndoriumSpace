@@ -1,14 +1,18 @@
 // Simulated EndoriumFort Enterprise API, served in the browser for the demo.
 // Everything comes from a tour of a real EE v1.0.56 bastion (fixtures.json,
 // see demo/capture/): the core flows are kept as state in this tab, every
-// other route replays the answer the product gave.
+// other route replays the answer the product gave. What the product gained
+// after the capture (relays, application access, ITDR baselines, API tokens…)
+// is simulated in v11.js, and the bastion reports the release the console
+// was built from.
 import raw from './fixtures.json';
 import { seedWorkspace, handleWorkspace, journalFile, takeView, WORKSPACE_PERMISSIONS } from './workspace.js';
 import { seedJumphost } from './jumphost.js';
 import { seedRecentFeatures } from './recent.js';
+import { seedV11, handleV11, PRODUCT_VERSION } from './v11.js';
 import { buildHistory, buildReport, reportCsv, hostTree, listHost, hostFileContent, driveFromCapture, listDrive } from './v56.js';
 
-const STATE_KEY = 'ef_demo_state_v6';
+const STATE_KEY = 'ef_demo_state_v7';
 const HEX = '9d3f1c7a52e8b046';
 const MIN = 60 * 1000;
 // The capture lasted a couple of minutes; spread it over the last few hours.
@@ -37,6 +41,8 @@ const RECORDED = fx.recorded;
 const DAY = 24 * 60 * MIN;
 fx.license = { ...fx.license, kind: 'annual', daysRemaining: 300, expiresAt: new Date(Date.now() + 300 * DAY).toISOString().replace(/\.\d+Z$/, 'Z') };
 RECORDED['GET /api/license/status'] = { status: 200, body: fx.license };
+fx.health = { ...fx.health, version: PRODUCT_VERSION };
+RECORDED['GET /api/health'] = { status: 200, body: fx.health };
 
 // ── Initial state ────────────────────────────────────────────────────────────
 const items = (key) => clone(RECORDED[key]?.body?.items || []);
@@ -84,6 +90,8 @@ function buildState() {
   seedWorkspace(s);
   seedJumphost(s);
   seedRecentFeatures(s);
+  s.itdrRules = items('GET /api/itdr/rules');
+  seedV11(s);
   for (const [key, value] of Object.entries(RECORDED)) {
     const m = key.match(/^GET \/api\/users\/(\d+)\/access-profiles$/);
     if (m) s.userProfiles[m[1]] = clone(value.body.profileIds || []);
@@ -688,6 +696,10 @@ export function handle(method, url, body, rawBody) {
 
   // Settings (stored only in this tab)
   if (p === '/api/settings/integrations') return method === 'GET' ? json({ items: state.integrations }) : ok({ items: state.integrations });
+
+  // ── 1.0.57 to 1.1 (relays, application access, ITDR, tokens, devices) ──
+  const v11 = handleV11(state, method, url, p, body, me, { json, text, pushAudit, save, recorded: (key) => clone(RECORDED[key]?.body) });
+  if (v11) return v11;
 
   // ── Endorium Workspace (portal, file traceability, view-only documents) ──
   const workspace = handleWorkspace(state, method, url, p, body, me, { json, text, pushAudit, save, canReadAudit });

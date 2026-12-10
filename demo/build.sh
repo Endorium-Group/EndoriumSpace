@@ -5,7 +5,7 @@
 #   demo/build.sh <EndoriumFort checkout> <output dir> [base path]
 #
 # Example (local):
-#   git clone --depth 1 --branch dev https://github.com/NergYR/EndoriumFort /tmp/ee
+#   git clone --depth 1 --branch v1.1.3 https://github.com/NergYR/EndoriumFort /tmp/ee
 #   demo/build.sh /tmp/ee ./_site/demo /demo/
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -17,6 +17,8 @@ cp "$HERE/vite.config.demo.mjs" "$SRC/frontend/vite.config.demo.mjs"
 cd "$SRC/frontend"
 [ -d src/pro ] || echo "warning: no src/pro in $SRC — building the Community UI" >&2
 [ -d node_modules ] || npm ci --no-audit --no-fund
-DEMO_BASE="$BASE" DEMO_SHIM="$HERE/src/shim.js" DEMO_OUT="$OUT" \
+# The version the demo bastion reports: the checkout's VERSION file.
+VERSION="$(tr -d '[:space:]' < "$SRC/VERSION" 2>/dev/null || true)"
+DEMO_VERSION="$VERSION" DEMO_BASE="$BASE" DEMO_SHIM="$HERE/src/shim.js" DEMO_OUT="$OUT" \
   npx vite build --config vite.config.demo.mjs
-echo "Demo built in $OUT (base $BASE)"
+echo "Demo ${VERSION:-(version unknown)} built in $OUT (base $BASE)"
