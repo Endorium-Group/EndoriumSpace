@@ -119,7 +119,7 @@ node scripts/build.mjs --check   # ce que vérifie la CI (workflows Site check e
 
 ## Démo interactive (`demo/`)
 `/demo/` sert la vraie interface **EndoriumFort Enterprise** (dépôt privé
-`NergYR/EndoriumFort`, version figée dans `.github/workflows/pages.yml`, seul `frontend/`
+`Endorium-Group/EndoriumFort-EE`, version figée dans `.github/workflows/pages.yml`, seul `frontend/`
 est récupéré), sans serveur : l'API est simulée dans le navigateur.
 
 ```
@@ -170,7 +170,7 @@ demo/
 
 Build local :
 ```bash
-git clone --depth 1 --branch v1.1.3 https://github.com/NergYR/EndoriumFort /tmp/ee   # accès requis
+git clone --depth 1 --branch v2.0.0 https://github.com/Endorium-Group/EndoriumFort-EE /tmp/ee   # accès requis
 demo/build.sh /tmp/ee ./_site/demo /demo/
 ```
 
@@ -186,7 +186,7 @@ Le workflow `.github/workflows/pages.yml` publie le site + la démo à chaque pu
 Prérequis une seule fois :
 - *Settings → Pages → Source : GitHub Actions* ;
 - secret `EF_SOURCE_TOKEN` : jeton *fine-grained*, accès **lecture seule « Contents »** au seul
-  dépôt `NergYR/EndoriumFort` (le workflow n'en récupère que `frontend/`).
+  dépôt `Endorium-Group/EndoriumFort-EE` (le workflow n'en récupère que `frontend/`).
 `404.html` renvoie les liens profonds de la démo (ex. `/demo/sessions`) vers l'application.
 
 ### Hébergeur statique
