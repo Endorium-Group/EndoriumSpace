@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EndoriumFort — Le bastion souverain, auto-hébergé</title>
-  <meta name="description" content="EndoriumFort, bastion PAM souverain et auto-hébergé : accès SSH, RDP, VNC et navigateur isolé, MFA, coffre chiffré, journal d'audit chaîné. Open-core, air-gap." />
+  <title>EndoriumFort — Bastion PAM souverain et auto-hébergé</title>
+  <meta name="description" content="Bastion d'administration et PAM auto-hébergé : accès SSH, RDP et web sans VPN, MFA, coffre chiffré, audit chaîné. Souverain, air-gap, en service en un jour." />
   <link rel="canonical" href="https://endorium.space/" />
-  <meta property="og:title" content="EndoriumFort — Le bastion souverain, auto-hébergé" />
-  <meta property="og:description" content="Gestion des accès à privilèges auto-hébergée et souveraine. Open-core, air-gap, licence hors-ligne post-quantique." />
+  <meta property="og:title" content="EndoriumFort — Bastion PAM souverain et auto-hébergé" />
+  <meta property="og:description" content="Gestion des accès à privilèges auto-hébergée et souveraine : SSH, RDP, web, MFA, coffre chiffré, audit chaîné. Air-gap, licence hors ligne." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://endorium.space/" />
+  <meta property="og:site_name" content="EndoriumFort" />
   <meta property="og:locale" content="fr_FR" />
-  <meta property="og:image" content="https://endorium.space/assets/logo-full-blue.png" />
+  <meta property="og:image" content="https://endorium.space/assets/og-endoriumfort.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="EndoriumFort, le bastion PAM souverain et auto-hébergé" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href="assets/logo-mark.png" />
   <link rel="icon" type="image/png" href="assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,14 +36,43 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "EndoriumFort",
-    "applicationCategory": "SecurityApplication",
-    "operatingSystem": "Docker, Kubernetes, Linux",
-    "description": "Bastion PAM auto-hébergé et souverain : accès à privilèges, MFA, coffre chiffré, journal d'audit chaîné, gouvernance JIT. Open-core.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Community Edition" }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://endorium.space/#organization",
+        "name": "EndoriumFort",
+        "url": "https://endorium.space/",
+        "logo": { "@type": "ImageObject", "url": "https://endorium.space/assets/logo-full-blue.png" },
+        "email": "contact@endorium.space",
+        "sameAs": ["https://github.com/Endorium-Group", "https://github.com/Endorium-Group/EndoriumFort-CE"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://endorium.space/#website",
+        "name": "EndoriumFort",
+        "url": "https://endorium.space/",
+        "inLanguage": "fr-FR",
+        "publisher": { "@id": "https://endorium.space/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://endorium.space/#software",
+        "name": "EndoriumFort",
+        "url": "https://endorium.space/",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "Bastion d'administration, gestion des accès à privilèges (PAM)",
+        "operatingSystem": "Docker, Kubernetes, Debian, Linux",
+        "description": "Bastion PAM auto-hébergé et souverain : accès SSH, RDP, VNC, Kubernetes et web sans VPN, MFA, coffre chiffré, journal d'audit chaîné, gouvernance juste-à-temps. Compatible air-gap.",
+        "image": "https://endorium.space/assets/og-endoriumfort.png",
+        "softwareHelp": { "@type": "CreativeWork", "url": "https://endorium.space/docs/" },
+        "publisher": { "@id": "https://endorium.space/#organization" },
+        "featureList": ["Terminal SSH web", "RDP et VNC dans le navigateur", "Navigateur isolé (RBI)", "MFA TOTP et passkeys", "Coffre-fort de secrets AES-256-GCM", "Journal d'audit chaîné HMAC", "Gouvernance juste-à-temps", "Enregistrement des sessions", "Machine de rebond", "Relais de site sans port ouvert"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Community Edition (évaluation et usage hors production)" }
+      }
+    ]
   }
   </script>
+  <script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qu'est-ce que l'« open-core » ?","acceptedAnswer":{"@type":"Answer","text":"L'édition Community a un code public, sous licence source-available : vous pouvez l'auditer, la construire et l'exécuter seule, gratuitement hors usage commercial ou de production. L'édition Enterprise ajoute des modules premium, activés par une licence. Le code premium est physiquement absent du dépôt public."}},{"@type":"Question","name":"Mes données partent-elles vers un cloud ?","acceptedAnswer":{"@type":"Answer","text":"Non. EndoriumFort est auto-hébergé : tout reste sur votre infrastructure. Aucune télémétrie n'est imposée, et les licences Enterprise se vérifient hors-ligne."}},{"@type":"Question","name":"Est-ce utilisable en air-gap ?","acceptedAnswer":{"@type":"Answer","text":"Oui. L'image peut être chargée depuis un tarball signé et la licence se vérifie localement, sans aucun appel réseau — adapté aux environnements totalement isolés."}},{"@type":"Question","name":"Comment fonctionne la licence Enterprise ?","acceptedAnswer":{"@type":"Answer","text":"C'est un fichier signé par une signature hybride post-quantique (Ed25519 + ML-DSA-65), vérifié 100 % hors-ligne. À l'expiration, le premium se désactive proprement sans casser le socle gratuit."}},{"@type":"Question","name":"EndoriumFort rend-il conforme à NIS 2 ?","acceptedAnswer":{"@type":"Answer","text":"Aucun produit ne rend conforme à NIS 2 : la directive s'impose aux organisations, qui doivent prendre des mesures techniques et organisationnelles. EndoriumFort couvre une partie de celles attendues par l'article 21 : contrôle des accès à privilèges, authentification multifacteur, traçabilité des actions, chiffrement des secrets. En France, la transposition de NIS 2 (loi Résilience) a été adoptée par l'Assemblée nationale le 17 novembre 2026 et n'est pas encore promulguée. Pour vos questionnaires de sécurité fournisseurs, écrivez-nous."}},{"@type":"Question","name":"EndoriumFort est-il certifié ISO 27001 / SOC 2 / ANSSI ?","acceptedAnswer":{"@type":"Answer","text":"Non, pas à ce jour : EndoriumFort ne détient aucune certification ni qualification. Ses contrôles techniques sont conçus pour faciliter vos audits. ISO 27001 et SOC 2 s'appliquent à une organisation, pas à un logiciel ; pour un produit, l'ANSSI délivre la certification CSPN et des qualifications, que nous n'annoncerons ici qu'une fois l'évaluation engagée. La CSPN du socle bastion est la première certification que nous visons."}},{"@type":"Question","name":"Combien de temps une version est-elle maintenue ?","acceptedAnswer":{"@type":"Answer","text":"Toutes les offres reçoivent la dernière version et ses correctifs de sécurité. En Enterprise, une version à support long est désignée chaque année et reçoit des correctifs de sécurité pendant 5 ans. L'état des services de l'éditeur est publié sur status.endorium.space."}},{"@type":"Question","name":"EndoriumFort peut-il remplacer notre VPN ?","acceptedAnswer":{"@type":"Answer","text":"Pour l'accès au bureau, oui : avec Endorium Workspace, les collaborateurs ouvrent leurs dossiers (y compris sur votre serveur de fichiers actuel), leur logiciel métier et leur poste depuis un navigateur. Seules les ressources publiées sont atteignables, chaque accès est authentifié, borné dans le temps et journalisé. Le réseau interne n'est jamais exposé au poste distant."}},{"@type":"Question","name":"Faut-il encore un serveur de rebond ?","acceptedAnswer":{"@type":"Answer","text":"Non. La machine de rebond native ouvre un bureau jetable dans la console : un navigateur confiné à une liste blanche, un dossier de session et des terminaux SSH. Rien n'est installé dans l'infrastructure, et chaque page visitée, destination refusée, fichier ou copie est journalisé."}},{"@type":"Question","name":"Comment relier un site distant sans ouvrir de port ?","acceptedAnswer":{"@type":"Answer","text":"Avec un relais (Enterprise) : un mini PC, un NAS Synology ou un conteneur Docker sur le site. Il appelle le bastion par une liaison sortante chiffrée, s'enrôle avec un code à usage unique saisi sur sa page locale, et ne joint que les cibles qu'on lui a autorisées."}},{"@type":"Question","name":"Puis-je migrer depuis un bastion existant ?","acceptedAnswer":{"@type":"Answer","text":"Oui, progressivement : déclarez vos ressources, importez vos identifiants dans le coffre, et basculez les accès au rythme de vos équipes. Voir la documentation du dépôt."}}]}</script>
 </head>
 <body>
   <!-- Header ------------------------------------------------------------ -->
@@ -57,6 +91,7 @@
         <a href="#deploy">Déploiement</a>
         <a href="demo/">Démo</a>
         <a href="docs/">Docs</a>
+        <a href="guides/">Guides</a>
         <a href="community/">Communauté</a>
       </nav>
       <div class="nav-actions">
@@ -77,7 +112,7 @@
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">Gestion des accès à privilèges · PAM</span>
-          <h1>Le bastion souverain,<br /><span class="grad">auto-hébergé.</span></h1>
+          <h1>Le bastion PAM souverain,<br /><span class="grad">auto-hébergé.</span></h1>
           <p class="lead">Donnez à chacun l'accès dont il a besoin, à la ressource dont il a besoin, pour le temps nécessaire — et prouvez-le, sans VPN et sans confier un seul mot de passe. SSH, RDP, VNC, Kubernetes, bases de données, applications web et navigateur isolé, derrière un bastion que vous contrôlez de bout en bout. Sans dépendance au cloud, compatible air-gap.</p>
           <div class="hero-cta">
             <a class="btn btn--primary btn--lg" href="#deploy">Démarrer en Community</a>
@@ -608,10 +643,21 @@ cp licence.jws /app/data/license.jws
         <div>
           <p class="footer-title">Ressources</p>
           <a href="docs/">Documentation</a>
+          <a href="guides/">Guides bastion &amp; PAM</a>
           <a href="community/">Communauté</a>
           <a href="https://github.com/Endorium-Group/EndoriumFort-CE">Dépôt public</a>
           <a href="#faq">FAQ</a>
           <a href="https://status.endorium.space">Statut des services</a>
+        </div>
+        <div>
+          <p class="footer-title">Guides</p>
+          <a href="guides/bastion-administration/">Bastion d'administration</a>
+          <a href="guides/pam-gestion-acces-privilegies/">PAM : accès à privilèges</a>
+          <a href="guides/comparatif-bastions/">Comparatif des bastions</a>
+          <a href="guides/alternative-wallix/">Alternative à Wallix</a>
+          <a href="guides/recommandations-anssi-administration/">Recommandations ANSSI</a>
+          <a href="guides/bastion-nis2/">NIS 2 et accès à privilèges</a>
+          <a href="guides/acces-prestataires-sans-vpn/">Prestataires sans VPN</a>
         </div>
         <div>
           <p class="footer-title">Entreprise</p>

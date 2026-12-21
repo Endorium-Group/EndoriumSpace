@@ -37,6 +37,14 @@
   <url><loc>https://endorium.space/docs/api/</loc><priority>0.7</priority></url>
   <url><loc>https://endorium.space/docs/glossaire/</loc><priority>0.7</priority></url>
   <url><loc>https://endorium.space/docs/editions/</loc><priority>0.7</priority></url>
+  <url><loc>https://endorium.space/guides/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://endorium.space/guides/bastion-administration/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://endorium.space/guides/pam-gestion-acces-privilegies/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://endorium.space/guides/comparatif-bastions/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://endorium.space/guides/alternative-wallix/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://endorium.space/guides/recommandations-anssi-administration/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://endorium.space/guides/bastion-nis2/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://endorium.space/guides/acces-prestataires-sans-vpn/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://endorium.space/community/</loc><priority>0.6</priority></url>
   <url><loc>https://endorium.space/community/mot-de-passe-admin-initial/</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://endorium.space/community/secrets-en-clair-vault-key/</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
