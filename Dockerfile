@@ -9,6 +9,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY index.html 404.html styles.css main.js robots.txt sitemap.xml /usr/share/nginx/html/
 COPY assets/     /usr/share/nginx/html/assets/
 COPY docs/       /usr/share/nginx/html/docs/
+COPY guides/     /usr/share/nginx/html/guides/
 COPY community/  /usr/share/nginx/html/community/
 COPY legal/      /usr/share/nginx/html/legal/
 COPY .well-known/ /usr/share/nginx/html/.well-known/
