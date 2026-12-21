@@ -45,6 +45,10 @@
 
   // ── Boutons « copier » sur les blocs de code ──
   document.querySelectorAll(".code").forEach(function (block) {
+    // Les blocs sont en white-space: pre : on retire l'indentation HTML autour du contenu.
+    var first = block.firstChild, last = block.lastChild;
+    if (first && first.nodeType === 3) first.nodeValue = first.nodeValue.replace(/^\s*\n/, "");
+    if (last && last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\n\s*$/, "");
     var btn = document.createElement("button");
     btn.className = "copy";
     btn.type = "button";
