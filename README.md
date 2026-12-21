@@ -57,6 +57,11 @@ EndoriumSpace/
 │   ├── content/        pages Markdown (source)
 │   ├── index.html      introduction (généré)
 │   └── <page>/         une page par entrée du sommaire (généré)
+├── guides/
+│   ├── data/guides.js  liste des guides : slug, <title>, meta description, dates
+│   ├── content/        guides Markdown (source)
+│   ├── index.html      page d'accueil des guides (générée)
+│   └── <slug>/         une page par guide (générée)
 ├── community/
 │   ├── index.html      liste des questions (liste générée entre marqueurs)
 │   ├── data/           contenu des questions (source)
@@ -96,8 +101,8 @@ et la recherche : il faut passer par un serveur HTTP.
 
 ## Pages générées et référencement
 
-Après toute modification de `docs/content/`, `docs/nav.js` ou
-`community/data/questions.js` :
+Après toute modification de `docs/content/`, `docs/nav.js`,
+`community/data/questions.js`, `guides/` ou de la FAQ de `index.html` :
 
 ```bash
 node scripts/build.mjs           # régénère docs/<page>/, community/<slug>/, sitemap.xml
@@ -110,7 +115,16 @@ node scripts/build.mjs --check   # ce que vérifie la CI (workflows Site check e
   `slug` et `description` ; `seoTitle` raccourcit le `<title>` si la question
   est longue. Une réponse courte se positionne mal : viser 300 mots, avec des
   exemples de configuration.
-- Les liens internes s'écrivent comme avant (`#/coffre`, `../docs/#/coffre`) :
+- **Ajouter un guide** : le Markdown dans `guides/content/`, un bloc dans
+  `guides/data/guides.js` (`seoTitle` de 60 caractères au plus, `description`
+  de 120 à 155, `date`, `updated`, `related`). Les guides visent les recherches
+  génériques (« bastion d'administration », « alternative à Wallix »…) : un
+  premier paragraphe qui répond à la question, des faits vérifiables, des liens
+  vers la doc, et les limites d'EndoriumFort dites franchement. Mettre `updated`
+  à jour à chaque révision de fond.
+- La FAQ de la page d'accueil est reprise en JSON-LD `FAQPage` (bloc `faq-ld`)
+  par le générateur : modifier une question dans le HTML puis relancer le build.
+- Les liens internes s'écrivent comme avant (`#/coffre`, `../docs/#/coffre`, `../guides/#/<slug>` pour un guide) :
   le générateur les réécrit vers les URL statiques, et échoue sur une page inconnue.
 - Chaque page porte une URL canonique sur `https://endorium.space/` (les filtres
   `community/?tag=…` pointent vers `/community/`, la copie GitHub Pages vers le domaine).
