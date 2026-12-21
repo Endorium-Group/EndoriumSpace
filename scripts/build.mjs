@@ -380,6 +380,14 @@ for (const dir of ["docs", "community", "guides"]) {
 }
 
 let bad = 0;
+// Chaque espace du site doit être publié par les deux déploiements (image
+// Docker et GitHub Pages), sinon ses pages existent ici mais pas en ligne.
+const pagesCp = (/cp -r ([^\n]*) _site\//.exec(read(".github/workflows/pages.yml")) || [])[1] || "";
+const docker = read("Dockerfile");
+for (const d of ["assets", "docs", "guides", "community", "legal"]) {
+  if (!pagesCp.split(/\s+/).includes(d)) { console.error(`.github/workflows/pages.yml : ${d}/ absent de l'étape « Assemble site »`); bad++; }
+  if (!new RegExp(`^COPY ${d}/\\s`, "m").test(docker)) { console.error(`Dockerfile : COPY ${d}/ absent`); bad++; }
+}
 for (const [f, body] of out) {
   const abs = path.join(ROOT, f);
   const cur = fs.existsSync(abs) ? fs.readFileSync(abs, "utf8") : null;
@@ -394,5 +402,5 @@ for (const d of stale) {
   fs.rmSync(path.join(ROOT, d), { recursive: true });
   console.log(`supprimé : ${d}/`);
 }
-if (CHECK && bad) { console.error(`\n${bad} fichier(s) à régénérer : node scripts/build.mjs`); process.exit(1); }
+if (CHECK && bad) { console.error(`\n${bad} problème(s) : régénérer avec node scripts/build.mjs, ou corriger le déploiement ci-dessus`); process.exit(1); }
 if (CHECK) console.log(`ok : ${out.size} fichiers générés à jour`);

@@ -61,7 +61,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css main.js 404.html robots.txt sitemap.xml _site/
-          cp -r assets docs community legal _site/
+          cp -r assets docs guides community legal _site/
 
       - name: Build demo
         # base_path is "/<repo>" on github.io, "" with a custom domain.
