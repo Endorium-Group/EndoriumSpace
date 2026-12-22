@@ -4,10 +4,12 @@
 //   node scripts/build.mjs           écrit les pages
 //   node scripts/build.mjs --check   échoue si une page générée n'est pas à jour (CI)
 //
-// Sources : docs/nav.js + docs/content/*.md, community/data/questions.js.
+// Sources : docs/nav.js + docs/content/*.md, community/data/questions.js,
+// guides/data/guides.js + guides/content/*.md, la FAQ de index.html.
 // Sorties (versionnées, le site reste servi tel quel) :
 //   docs/index.html, docs/<slug>/index.html, community/<slug>/index.html,
-//   la liste des questions dans community/index.html, sitemap.xml.
+//   guides/index.html, guides/<slug>/index.html, la liste des questions dans
+//   community/index.html, le JSON-LD de la FAQ dans index.html, sitemap.xml.
 // Le Markdown est rendu par assets/md.js, le même moteur que dans le navigateur.
 import fs from "node:fs";
 import path from "node:path";
@@ -22,10 +24,10 @@ const CHECK = process.argv.includes("--check");
 // --- Chargement des sources (scripts navigateur exécutés dans un bac à sable) ---
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-for (const f of ["assets/md.js", "docs/nav.js", "community/data/questions.js"]) {
+for (const f of ["assets/md.js", "docs/nav.js", "community/data/questions.js", "guides/data/guides.js"]) {
   vm.runInContext(read(f), sandbox, { filename: f });
 }
-const { EFMD, EFDOCS, EFQA } = sandbox.window;
+const { EFMD, EFDOCS, EFQA, EFGUIDES } = sandbox.window;
 const DOCS = EFDOCS.flatMap((g) => g.pages.map((p) => ({ ...p, group: g.group })));
 const HOME_DOC = DOCS[0].slug;
 
@@ -35,6 +37,11 @@ function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").
 // --- URL ---
 const docPath = (slug) => (slug === HOME_DOC ? "docs/" : `docs/${slug}/`);
 const qPath = (q) => `community/${q.slug}/`;
+const gPath = (g) => `guides/${g.slug}/`;
+
+// Éditeur, repris dans le JSON-LD de chaque page.
+const ORG = { "@type": "Organization", "@id": `${SITE}/#organization`, name: "EndoriumFort", url: `${SITE}/`,
+  logo: { "@type": "ImageObject", url: `${SITE}/assets/logo-full-blue.png` } };
 
 // Réécrit les liens du Markdown (écrits pour l'ancienne navigation par ancre)
 // vers les pages statiques, relativement à `root` (préfixe vers la racine du site).
@@ -47,6 +54,12 @@ function fixLinks(md, root) {
     if (doc) {
       if (!DOCS.some((p) => p.slug === doc[1])) throw new Error(`lien vers une page de doc inconnue : ${u}`);
       return `](${root}${docPath(doc[1])})`;
+    }
+    const guide = /^guides\/#\/([\w-]+)$/.exec(v);
+    if (guide) {
+      const g = EFGUIDES.find((x) => x.slug === guide[1]);
+      if (!g) throw new Error(`lien vers un guide inconnu : ${u}`);
+      return `](${root}${gPath(g)})`;
     }
     if (/^index\.html(#|$)/.test(v)) return `](${root}${v.slice(10)})`;
     return `](${root}${v})`;
@@ -76,7 +89,7 @@ const ICON_THEME = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
 const ICON_MENU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
 const ICON_SEARCH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>';
 
-function head({ root, title, description, url, type = "article", jsonld }) {
+function head({ root, title, description, url, type = "article", jsonld, image = "assets/og-endoriumfort.png" }) {
   return `<!doctype html>
 ${MARK}
 <html lang="fr" data-theme="dark">
@@ -90,9 +103,12 @@ ${MARK}
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:type" content="${type}" />
   <meta property="og:url" content="${SITE}/${url}" />
-  <meta property="og:image" content="${SITE}/assets/logo-full-blue.png" />
+  <meta property="og:image" content="${SITE}/${image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="EndoriumFort" />
   <meta property="og:locale" content="fr_FR" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="${root}assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -104,7 +120,7 @@ ${MARK}
 }
 
 function header({ root, active, search }) {
-  const nav = [["", "Site"], ["docs/", "Docs"], ["community/", "Communauté"]]
+  const nav = [["", "Site"], ["docs/", "Docs"], ["guides/", "Guides"], ["community/", "Communauté"]]
     .map(([href, label]) => `<a href="${root}${href}"${label === active ? ' class="active"' : ""}>${label}</a>`).join("\n        ");
   return `  <header class="hdr">
     <div class="hdr-in">
@@ -142,7 +158,12 @@ function docPage(p, i) {
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: "Documentation", item: `${SITE}/docs/` },
     ...(isHome ? [] : [{ "@type": "ListItem", position: 2, name: p.title, item: `${SITE}/${docPath(p.slug)}` }]) ] };
-  return `${head({ root, title, description, url: docPath(p.slug), type: isHome ? "website" : "article", jsonld: crumbs })}
+  const article = { "@type": "TechArticle", headline: p.title, description, inLanguage: "fr-FR",
+    url: `${SITE}/${docPath(p.slug)}`, author: { "@id": ORG["@id"] }, publisher: ORG,
+    about: { "@type": "SoftwareApplication", name: "EndoriumFort" } };
+  delete crumbs["@context"];
+  const jsonld = { "@context": "https://schema.org", "@graph": [crumbs, article] };
+  return `${head({ root, title, description, url: docPath(p.slug), type: isHome ? "website" : "article", jsonld })}
 <body data-root="${root}">
 ${header({ root, active: "Docs", search: true })}
 
@@ -213,10 +234,118 @@ function questionList() {
       </div>`).join("\n");
 }
 
+
+// --- Guides ---
+const GUIDE_CTA = (root) => `<aside class="guide-cta">
+        <p class="guide-cta-title">Essayez EndoriumFort</p>
+        <p>Bastion PAM souverain et auto-hébergé : une image Docker, MFA, coffre chiffré, audit chaîné.</p>
+        <div class="guide-cta-actions"><a class="btn btn--primary" href="${root}docs/installation/">Installer la Community</a><a class="btn btn--ghost" href="${root}demo/">Ouvrir la démo</a><a class="btn btn--ghost" href="${root}#contact">Parler à l'équipe</a></div>
+      </aside>`;
+
+function guideMd(g) { return read(path.join("guides/content", g.file)); }
+function frDate(d) {
+  const m = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const [y, mo, day] = d.split("-").map(Number);
+  return `${day === 1 ? "1er" : day} ${m[mo - 1]} ${y}`;
+}
+
+function guidePage(g) {
+  const root = "../../";
+  for (const k of ["seoTitle", "description", "date", "updated", "file"]) if (!g[k]) throw new Error(`guide ${g.slug} sans ${k}`);
+  if (g.seoTitle.length > 62) throw new Error(`guide ${g.slug} : seoTitle trop long (${g.seoTitle.length} > 62)`);
+  const md = guideMd(g);
+  const h1 = (/^#\s+(.+)$/m.exec(md) || [])[1] || g.title;
+  const related = (g.related || []).map((slug) => {
+    const r = EFGUIDES.find((x) => x.slug === slug);
+    if (!r) throw new Error(`guide ${g.slug} : guide lié inconnu ${slug}`);
+    return `<a class="channel" href="${root}${gPath(r)}"><h3>${esc(r.title)}</h3><p>${esc(r.description)}</p><span class="go">Lire le guide →</span></a>`;
+  }).join("\n        ");
+  const jsonld = { "@context": "https://schema.org", "@graph": [
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Guides", item: `${SITE}/guides/` },
+      { "@type": "ListItem", position: 2, name: g.title, item: `${SITE}/${gPath(g)}` } ] },
+    { "@type": "Article", headline: h1, description: g.description, inLanguage: "fr-FR",
+      url: `${SITE}/${gPath(g)}`, mainEntityOfPage: `${SITE}/${gPath(g)}`,
+      datePublished: g.date, dateModified: g.updated, keywords: (g.keywords || []).join(", "),
+      image: `${SITE}/assets/og-endoriumfort.png`, author: ORG, publisher: ORG },
+  ] };
+  return `${head({ root, title: g.seoTitle, description: g.description, url: gPath(g), jsonld })}
+<body>
+${header({ root, active: "Guides", search: false })}
+
+  <main class="qd guide">
+    <nav class="back" aria-label="Fil d'Ariane"><a href="../">← Guides</a></nav>
+    <article class="md">
+${EFMD.render(fixLinks(md, root))}
+      <p class="doc-meta">Publié le ${frDate(g.date)}${g.updated !== g.date ? ` · mis à jour le ${frDate(g.updated)}` : ""} · Équipe EndoriumFort</p>
+      ${GUIDE_CTA(root)}
+    </article>
+${related ? `    <h2 class="sec-title">À lire ensuite</h2>
+    <section class="channels">
+        ${related}
+    </section>
+` : ""}  </main>
+
+  <script src="${root}assets/md.js"></script>
+  <script src="${root}assets/page.js"></script>
+</body>
+</html>
+`;
+}
+
+function guidesIndex() {
+  const root = "../";
+  const cards = EFGUIDES.map((g) => `<a class="channel" href="${esc(g.slug)}/"><h2>${esc(g.title)}</h2><p>${esc(g.description)}</p><span class="go">Lire le guide →</span></a>`).join("\n      ");
+  const jsonld = { "@context": "https://schema.org", "@type": "CollectionPage", name: "Guides EndoriumFort",
+    url: `${SITE}/guides/`, inLanguage: "fr-FR", publisher: ORG,
+    mainEntity: { "@type": "ItemList", itemListElement: EFGUIDES.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/${gPath(g)}`, name: g.title })) } };
+  return `${head({ root, title: "Guides bastion et PAM — EndoriumFort", description: "Guides pratiques sur le bastion d'administration et le PAM : définitions, comparatif des solutions, recommandations ANSSI, NIS 2, accès des prestataires sans VPN.", url: "guides/", type: "website", jsonld })}
+<body>
+${header({ root, active: "Guides", search: false })}
+
+  <main class="community">
+    <div class="q-head">
+      <div>
+        <h1>Guides : bastion d'administration et PAM</h1>
+        <p class="lede">Comprendre, comparer et déployer un bastion d'administration : définitions, comparatifs, exigences de l'ANSSI et de NIS 2, cas d'usage. Rédigés par l'équipe EndoriumFort, sans jargon inutile.</p>
+      </div>
+      <a class="btn btn--primary" href="../docs/">Documentation</a>
+    </div>
+    <section class="channels" aria-label="Guides">
+      ${cards}
+    </section>
+    ${GUIDE_CTA(root)}
+  </main>
+
+  <script src="${root}assets/page.js"></script>
+</body>
+</html>
+`;
+}
+
+// --- FAQ de la page d'accueil → JSON-LD FAQPage (même texte que la page) ---
+function homeFaq(html) {
+  const sec = /<section class="section" id="faq">([\s\S]*?)<\/section>/.exec(html);
+  if (!sec) throw new Error("index.html : section #faq absente");
+  const text = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+  const items = [...sec[1].matchAll(/<details><summary>([\s\S]*?)<\/summary><div class="a">([\s\S]*?)<\/div><\/details>/g)]
+    .map(([, q, a]) => ({ "@type": "Question", name: text(q), acceptedAnswer: { "@type": "Answer", text: text(a) } }));
+  if (!items.length) throw new Error("index.html : FAQ vide");
+  return JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items }).replace(/</g, "\\u003c");
+}
+
 // --- Assemblage ---
 const out = new Map();
 DOCS.forEach((p, i) => out.set(path.join(docPath(p.slug), "index.html"), docPage(p, i)));
 for (const q of EFQA) out.set(path.join(qPath(q), "index.html"), questionPage(q));
+for (const g of EFGUIDES) out.set(path.join(gPath(g), "index.html"), guidePage(g));
+out.set("guides/index.html", guidesIndex());
+
+const home = read("index.html");
+const FS = '<script type="application/ld+json" id="faq-ld">', FE = "</script>";
+const fa = home.indexOf(FS), fb = home.indexOf(FE, fa);
+if (fa < 0) throw new Error("index.html : bloc JSON-LD faq-ld absent");
+out.set("index.html", home.slice(0, fa + FS.length) + homeFaq(home) + home.slice(fb));
 
 const ci = read("community/index.html");
 const START = "<!-- qlist:start -->", END = "<!-- qlist:end -->";
@@ -228,6 +357,8 @@ const lastmod = (q) => [q.date, ...(q.answers || []).map((x) => x.date)].sort().
 const urls = [
   { loc: "", pri: "1.0" }, { loc: "docs/", pri: "0.8" },
   ...DOCS.filter((p) => p.slug !== HOME_DOC).map((p) => ({ loc: docPath(p.slug), pri: "0.7" })),
+  { loc: "guides/", pri: "0.8", lastmod: EFGUIDES.map((g) => g.updated).sort().pop() },
+  ...EFGUIDES.map((g) => ({ loc: gPath(g), pri: "0.8", lastmod: g.updated })),
   { loc: "community/", pri: "0.6" },
   ...EFQA.map((q) => ({ loc: qPath(q), pri: "0.6", lastmod: lastmod(q) })),
   { loc: "legal/", pri: "0.2" },
@@ -241,7 +372,7 @@ ${urls.map((u) => `  <url><loc>${SITE}/${u.loc}</loc>${u.lastmod ? `<lastmod>${u
 
 // Pages générées qui n'ont plus de source (page renommée ou retirée).
 const stale = [];
-for (const dir of ["docs", "community"]) {
+for (const dir of ["docs", "community", "guides"]) {
   for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const f = path.join(dir, e.name, "index.html");
     if (e.isDirectory() && !out.has(f) && fs.existsSync(path.join(ROOT, f)) && read(f).includes(MARK)) stale.push(path.join(dir, e.name));
@@ -249,6 +380,14 @@ for (const dir of ["docs", "community"]) {
 }
 
 let bad = 0;
+// Chaque espace du site doit être publié par les deux déploiements (image
+// Docker et GitHub Pages), sinon ses pages existent ici mais pas en ligne.
+const pagesCp = (/cp -r ([^\n]*) _site\//.exec(read(".github/workflows/pages.yml")) || [])[1] || "";
+const docker = read("Dockerfile");
+for (const d of ["assets", "docs", "guides", "community", "legal"]) {
+  if (!pagesCp.split(/\s+/).includes(d)) { console.error(`.github/workflows/pages.yml : ${d}/ absent de l'étape « Assemble site »`); bad++; }
+  if (!new RegExp(`^COPY ${d}/\\s`, "m").test(docker)) { console.error(`Dockerfile : COPY ${d}/ absent`); bad++; }
+}
 for (const [f, body] of out) {
   const abs = path.join(ROOT, f);
   const cur = fs.existsSync(abs) ? fs.readFileSync(abs, "utf8") : null;
@@ -263,5 +402,5 @@ for (const d of stale) {
   fs.rmSync(path.join(ROOT, d), { recursive: true });
   console.log(`supprimé : ${d}/`);
 }
-if (CHECK && bad) { console.error(`\n${bad} fichier(s) à régénérer : node scripts/build.mjs`); process.exit(1); }
+if (CHECK && bad) { console.error(`\n${bad} problème(s) : régénérer avec node scripts/build.mjs, ou corriger le déploiement ci-dessus`); process.exit(1); }
 if (CHECK) console.log(`ok : ${out.size} fichiers générés à jour`);

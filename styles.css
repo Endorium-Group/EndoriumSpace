@@ -282,7 +282,7 @@ code, .mono { font-family: var(--mono); font-size: 0.9em; }
 
 /* Footer ---------------------------------------------------------------- */
 .footer { border-top: 1px solid var(--line); padding: 48px 0 32px; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
 .footer h4, .footer .footer-title { font: 500 14px var(--font); margin: 0 0 12px; color: var(--text); }
 .footer a { display: block; color: var(--text-2); font-size: 14px; padding: 4px 0; transition: color .15s var(--ease); }
 .footer a:hover { color: var(--text); text-decoration: none; }

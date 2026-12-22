@@ -167,3 +167,14 @@ code, .mono { font-family: var(--mono); font-size: .9em; }
 .empty-q { padding: 28px; color: var(--muted); }
 .post.solo { grid-template-columns: 1fr; }
 .ans-badge { display: inline-block; font-size: 12px; font-weight: 600; color: var(--ok); background: var(--ok-bg); border: 1px solid color-mix(in srgb,var(--ok) 40%,transparent); border-radius: 5px; padding: 2px 8px; margin-bottom: 8px; }
+
+/* Guides : pages de fond (bastion, PAM, comparatifs) */
+.guide .md h1 { font-size: 2rem; line-height: 1.2; margin: 12px 0 .6em; }
+.guide .md > p:first-of-type { font-size: 1.06rem; color: var(--text); }
+.guide .doc-meta { margin-top: 28px; }
+.guide-cta { margin: 32px 0 8px; padding: 20px 22px; border: 1px solid var(--accent-line); background: var(--accent-bg); border-radius: var(--radius); }
+.guide-cta p { margin: 0 0 12px; color: var(--text-2); }
+.guide-cta .guide-cta-title { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--text); margin-bottom: 4px; }
+.guide-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.guide-cta-actions .btn:hover { text-decoration: none; }
+.guide .channels { margin-top: 12px; }
