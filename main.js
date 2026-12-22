@@ -81,6 +81,50 @@
     reveals.forEach(function (el) { el.classList.add("in"); });
   }
 
+  // ── Filtre des fonctionnalités par édition (CE / EE) ──
+  // Les compteurs viennent des badges des cartes : rien n'est écrit en dur.
+  var filter = document.getElementById("featureFilter");
+  var featureGrid = document.getElementById("featureGrid");
+  if (filter && featureGrid) {
+    var cards = Array.prototype.slice.call(featureGrid.querySelectorAll(".card"));
+    var editionOf = function (card) {
+      return card.querySelector(".badge--ee") ? "ee" : card.querySelector(".badge--ce") ? "ce" : "";
+    };
+    var counts = { all: cards.length, ce: 0, ee: 0 };
+    cards.forEach(function (c) { var e = editionOf(c); if (e) counts[e]++; });
+    filter.querySelectorAll("[data-count]").forEach(function (el) {
+      el.textContent = counts[el.getAttribute("data-count")];
+    });
+    var buttons = filter.querySelectorAll("button[data-ed]");
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var ed = btn.getAttribute("data-ed");
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        cards.forEach(function (c) { c.hidden = ed !== "all" && editionOf(c) !== ed; });
+      });
+    });
+    filter.hidden = false;
+  }
+
+  // ── Onglet actif dans l'en-tête selon la section visible ──
+  if ("IntersectionObserver" in window && navLinks) {
+    var anchors = {};
+    navLinks.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      var target = document.getElementById(a.getAttribute("href").slice(1));
+      if (target) anchors[target.id] = a;
+    });
+    var setActive = function (id) {
+      Object.keys(anchors).forEach(function (k) {
+        if (k === id) anchors[k].setAttribute("aria-current", "true");
+        else anchors[k].removeAttribute("aria-current");
+      });
+    };
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(anchors).forEach(function (id) { spy.observe(document.getElementById(id)); });
+  }
+
   // ── Année courante ──
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();

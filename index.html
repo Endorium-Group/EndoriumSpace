@@ -19,9 +19,6 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="apple-touch-icon" href="assets/logo-mark.png" />
   <link rel="icon" type="image/png" href="assets/logo-mark.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>
     // Thème avant le premier rendu (évite le flash).
@@ -157,12 +154,19 @@
     <!-- Features -------------------------------------------------------- -->
     <section class="section" id="features">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head section-head--row">
+          <div>
           <span class="eyebrow">Fonctionnalités</span>
           <h2>Tout l'accès à privilèges, en un point de contrôle</h2>
           <p class="lead">Le socle (CE) est gratuit pour un usage non commercial et son code est public. Les fonctions marquées EE demandent une licence Pro ou Enterprise, vérifiée hors ligne. Le détail est dans <a href="#editions">les éditions</a>.</p>
+          </div>
+          <div class="seg" id="featureFilter" role="group" aria-label="Filtrer par édition" hidden>
+            <button type="button" data-ed="all" aria-pressed="true">Toutes <span class="badge" data-count="all"></span></button>
+            <button type="button" data-ed="ce" aria-pressed="false">CE <span class="badge" data-count="ce"></span></button>
+            <button type="button" data-ed="ee" aria-pressed="false">EE <span class="badge badge--ee" data-count="ee"></span></button>
+          </div>
         </div>
-        <div class="grid grid-3">
+        <div class="grid grid-3" id="featureGrid">
           <article class="card"><span class="badge badge--ce">CE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div><h3>Terminal SSH web</h3><p>Sessions SSH dans le navigateur, sans client ni clé en local. Observables en direct par un auditeur, commandes dangereuses bloquées côté serveur, chaque action journalisée.</p></article>
           <article class="card"><span class="badge badge--ee">EE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8"/></svg></div><h3>RDP &amp; VNC</h3><p>Postes Windows/Linux dans le navigateur, sans client, avec le compte du coffre : presse-papiers gouverné, enregistrement, observation en direct, reconnexion. Ou une seule application publiée (RemoteApp) en fenêtre locale.</p></article>
           <article class="card"><span class="badge badge--ee">EE</span><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8.5 4.9v9.8L12 21.6l-8.5-4.9V6.9z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Kubernetes</h3><p>Un cluster devient une ressource : liste des pods et shell <code>kubectl exec</code> dans le terminal web, sans kubeconfig sur le poste, enregistré comme une session SSH.</p></article>
@@ -194,7 +198,7 @@
     <!-- Why ------------------------------------------------------------ -->
     <section class="section" id="pourquoi">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Pourquoi EndoriumFort</span>
           <h2>Un bastion complet, sans le projet d'un an</h2>
           <p class="lead">Les fonctions d'un PAM d'entreprise, pensées pour les organisations qui n'ont ni le temps ni l'équipe d'un grand compte, et pour les environnements sensibles ou déconnectés.</p>
@@ -213,7 +217,7 @@
     <!-- Workspace ------------------------------------------------------ -->
     <section class="section band" id="workspace">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Endorium Workspace</span>
           <h2>L'accès bureau sans VPN, pour toute l'équipe</h2>
           <p class="lead">Cabinets comptables, avocats, notaires, courtiers : vos collaborateurs ouvrent leurs dossiers, leur logiciel métier et leur poste depuis un navigateur. Pas de VPN à installer ni à maintenir, pas de réseau ouvert : chaque accès passe par le bastion, sous la même authentification et le même audit que vos administrateurs.</p>
@@ -251,7 +255,7 @@
     <!-- Machine de rebond --------------------------------------------- -->
     <section class="section" id="jumphost">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Machine de rebond native</span>
           <h2>Le serveur de rebond, sans le serveur</h2>
           <p class="lead">Fini la VM Windows partagée qu'il faut patcher, durcir et surveiller. Le bastion ouvre un bureau jetable dans le navigateur de l'opérateur : il ne voit que des images, ne joint que les sites autorisés, et tout disparaît à la fermeture.</p>
@@ -285,7 +289,7 @@
     <!-- Architecture --------------------------------------------------- -->
     <section class="section section--flush" id="architecture">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Architecture</span>
           <h2>Une seule image, sur votre infrastructure</h2>
         </div>
@@ -300,7 +304,7 @@
     <!-- Editions ------------------------------------------------------- -->
     <section class="section band" id="editions">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Éditions</span>
           <h2>Community, Pro ou Enterprise</h2>
           <p class="lead">La Community est gratuite. Pro et Enterprise ajoutent des fonctions avec une licence annuelle vérifiée hors ligne, sans coût par serveur et avec des relais illimités.</p>
@@ -363,7 +367,7 @@
     <!-- Security & compliance ------------------------------------------ -->
     <section class="section" id="security">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Sécurité et conformité</span>
           <h2>Conçu pour l'audit</h2>
           <p class="lead">Cryptographie standard (OpenSSL), MFA imposable, durée de session limitée, politique de mot de passe, coffre chiffré et journal d'audit chaîné dont toute altération est détectable.</p>
@@ -373,7 +377,7 @@
           <article class="card"><h3>Licence post-quantique</h3><p>Signature hybride Ed25519 + ML-DSA-65, vérifiée entièrement hors ligne, donc utilisable en air-gap.</p></article>
           <article class="card"><h3>Données protégées</h3><p>Secrets en coffre AES-256-GCM, journal d'audit chaîné par HMAC, backend non-root, TLS 1.2/1.3. Les fichiers partagés restent dans un service à part, sans accès à la base ni au réseau sortant.</p></article>
         </div>
-        <div class="center">
+        <div class="norms">
           <p class="norms-title">Conçu pour aider à répondre aux exigences de</p>
           <div class="pill-row">
             <span class="pill">NIS 2 (art. 21)</span>
@@ -413,7 +417,7 @@ docker load &lt; endoriumfort-ee.tar.gz
     <!-- Sizing --------------------------------------------------------- -->
     <section class="section" id="sizing">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Dimensionnement</span>
           <h2>De quelle machine avez-vous besoin ?</h2>
           <p class="lead">Indiquez vos sessions simultanées, vos cibles et la durée de conservation des enregistrements : le calculateur donne les vCPU, la RAM, le disque et les réglages à appliquer.</p>
@@ -491,14 +495,14 @@ docker load &lt; endoriumfort-ee.tar.gz
             </section>
           </div>
         </div>
-        <p class="center sz-note">Estimations arrondies vers le haut à partir de mesures de l'image actuelle, avec 30 % de marge mémoire. Rien n'est envoyé : le calcul se fait dans votre navigateur. Détail des chiffres et des formules : <a href="docs/#/dimensionnement">guide de dimensionnement</a>.</p>
+        <p class="sz-note">Estimations arrondies vers le haut à partir de mesures de l'image actuelle, avec 30 % de marge mémoire. Rien n'est envoyé : le calcul se fait dans votre navigateur. Détail des chiffres et des formules : <a href="docs/#/dimensionnement">guide de dimensionnement</a>.</p>
       </div>
     </section>
 
     <!-- Deployment ----------------------------------------------------- -->
     <section class="section" id="deploy">
       <div class="wrap">
-        <div class="section-head center">
+        <div class="section-head">
           <span class="eyebrow">Déploiement</span>
           <h2>Une commande pour démarrer</h2>
           <p class="lead">Docker, Kubernetes ou archive signée pour un réseau isolé. La Community est publique et gratuite.</p>
@@ -537,7 +541,7 @@ cp licence.jws /app/data/license.jws
 <span class="c"># La licence se vérifie localement, aucun appel réseau requis.</span>
             </div>
           </div>
-          <p class="center deploy-note">Valeurs du chart et vérification des signatures dans la <a href="docs/">documentation</a></p>
+          <p class="deploy-note">Valeurs du chart et vérification des signatures dans la <a href="docs/">documentation</a></p>
         </div>
       </div>
     </section>
@@ -545,7 +549,7 @@ cp licence.jws /app/data/license.jws
     <!-- Use cases ------------------------------------------------------ -->
     <section class="section section--flush" id="usecases">
       <div class="wrap">
-        <div class="section-head center"><span class="eyebrow">Cas d'usage</span><h2>Pensé pour les équipes qui doivent rendre des comptes</h2></div>
+        <div class="section-head"><span class="eyebrow">Cas d'usage</span><h2>Pensé pour les équipes qui doivent rendre des comptes</h2></div>
         <div class="grid grid-2">
           <article class="card"><h3>Accès de prestataires &amp; tiers</h3><p>Donnez un accès encadré, tracé et temporaire à des intervenants externes, sans partager de mot de passe ni ouvrir votre réseau.</p></article>
           <article class="card"><h3>Conformité réglementaire</h3><p>Journal d'audit chaîné, MFA, moindre privilège et preuves exploitables pour vos audits (NIS 2, ISO 27001, RGPD, PCI DSS…).</p></article>
@@ -558,7 +562,7 @@ cp licence.jws /app/data/license.jws
 
     <!-- Mobile --------------------------------------------------------- -->
     <section class="section band" id="mobile">
-      <div class="wrap center">
+      <div class="wrap">
         <span class="eyebrow">Application mobile, en développement</span>
         <h2>Approuvez les accès depuis votre poche</h2>
         <p class="lead">Une application Android et iOS, avec un authentificateur MFA intégré et l'approbation des demandes d'accès par notification push, signée cryptographiquement.</p>
@@ -568,7 +572,7 @@ cp licence.jws /app/data/license.jws
     <!-- FAQ ------------------------------------------------------------ -->
     <section class="section" id="faq">
       <div class="wrap">
-        <div class="section-head center"><span class="eyebrow">FAQ</span><h2>Questions fréquentes</h2></div>
+        <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions fréquentes</h2></div>
         <div class="faq">
           <details><summary>Qu'est-ce que l'« open-core » ?</summary><div class="a">L'édition Community a un code public, sous licence source-available : vous pouvez l'auditer, la construire et l'exécuter seule, gratuitement hors usage commercial ou de production. L'édition Enterprise ajoute des modules premium, activés par une licence. Le code premium est physiquement absent du dépôt public.</div></details>
           <details><summary>Mes données partent-elles vers un cloud ?</summary><div class="a">Non. EndoriumFort est auto-hébergé : tout reste sur votre infrastructure. Aucune télémétrie n'est imposée, et les licences Enterprise se vérifient hors-ligne.</div></details>
