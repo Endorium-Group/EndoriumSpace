@@ -338,7 +338,8 @@ Le site est en français. Pour l'anglais : dupliquer `index.html` en
 
 ## Licence
 
-© 2026 EndoriumGroup SAS. **Consultation seule, tous droits réservés.** Ce dépôt est public pour être lu,
+© 2026 Louis TREARD, dans l'attente de l'immatriculation d'EndoriumGroup SAS.
+**Consultation seule, tous droits réservés.** Ce dépôt est public pour être lu,
 il n'est pas open source. Les textes, argumentaires, logos, visuels, la charte
 graphique et le code ne peuvent être ni copiés, ni adaptés, ni republiés sans
 accord écrit préalable.
