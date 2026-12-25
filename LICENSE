@@ -1,0 +1,87 @@
+EndoriumSpace — Licence propriétaire, consultation seule (v1.0)
+
+Copyright (c) 2026 Louis TREARD (Endorium Group, https://github.com/Endorium-Group)
+Tous droits réservés.
+
+English summary (the French text below prevails): this repository is public for
+reading only. It is NOT open source. You may read it. You may not copy, reuse,
+adapt, translate, republish, host or redistribute its texts, sales arguments,
+logos, visuals, design or code, in whole or in part, without prior written
+permission. Commands and configuration samples in the documentation may be used
+to run EndoriumFort. Requests: contact@endorium.space
+
+1. OBJET
+   La présente licence s'applique à tout le contenu de ce dépôt et du site
+   https://endorium.space qui en est issu (« le Contenu »), notamment :
+   a) les textes : pages, argumentaires, accroches, comparatifs, guides,
+      documentation, questions-réponses et textes légaux ;
+   b) les logos, visuels, captures et illustrations ;
+   c) la charte graphique, la mise en page et les feuilles de style ;
+   d) le code source, dont la démo, le générateur de pages et le relais de
+      contact, ainsi que les données de démonstration.
+   La publication du dépôt ne vaut pas mise à disposition sous licence libre
+   ou open source.
+
+2. CE QUI EST AUTORISÉ
+   a) Consulter le Contenu, sur le site ou sur la plateforme qui héberge le
+      dépôt, y compris les copies techniques que cette lecture nécessite.
+   b) Partager un lien vers le site ou vers le dépôt.
+   c) Copier et adapter les commandes et exemples de configuration de la
+      documentation, dans la seule mesure utile pour installer, configurer ou
+      exploiter EndoriumFort.
+   d) Modifier le Contenu dans le seul but de proposer une contribution à ce
+      dépôt (section 5).
+
+3. CE QUI EST INTERDIT SANS ACCORD ÉCRIT PRÉALABLE
+   Tout autre usage, gratuit ou payant, total ou partiel, et notamment :
+   a) reproduire, republier, traduire ou adapter les textes et argumentaires,
+      y compris sous une forme reformulée qui en reprend l'expression, la
+      structure ou l'enchaînement ;
+   b) reprendre les logos, les visuels ou la charte graphique ;
+   c) réutiliser le code ou s'en servir comme modèle pour un autre site ou un
+      autre produit ;
+   d) héberger une copie ou un miroir du site ou de la démo ;
+   e) distribuer, vendre, louer ou sous-licencier le Contenu ;
+   f) retirer ou masquer les mentions de droits d'auteur.
+
+4. NOMS ET LOGOS
+   Aucun droit n'est accordé sur les noms, logos et autres signes distinctifs
+   « Endorium », « EndoriumFort » et « EndoriumSpace ». Citer ces noms pour
+   désigner le produit ou le projet reste possible, sans laisser croire à un
+   partenariat, à une approbation ou à une origine commune.
+
+5. CONTRIBUTIONS
+   En proposant une contribution à ce dépôt, son auteur déclare en détenir les
+   droits et autorise le titulaire, à titre gratuit et non exclusif, à la
+   reproduire, la modifier, la publier et la distribuer avec le Contenu, sur
+   tout support, dans le monde entier et pour la durée légale de protection
+   des droits d'auteur.
+
+6. ÉLÉMENTS NON COUVERTS
+   a) Les logiciels EndoriumFort (Community Edition, Enterprise Edition et
+      composants associés) relèvent de leurs propres licences.
+   b) Les composants, polices, noms et marques de tiers restent soumis aux
+      droits et licences de leurs titulaires.
+
+7. DROITS PRÉVUS PAR LA LOI ET PAR LA PLATEFORME
+   La présente licence ne limite ni les exceptions légales au droit d'auteur,
+   dont la courte citation avec mention de l'auteur et de la source (article
+   L. 122-5 du Code de la propriété intellectuelle), ni les droits que les
+   conditions d'utilisation de GitHub accordent à ses utilisateurs sur les
+   dépôts publics (affichage et duplication, ou « fork », au sein de GitHub).
+   Un tel fork ne donne aucun autre droit sur le Contenu.
+
+8. NON-RESPECT
+   Tout usage non autorisé met fin de plein droit aux autorisations de la
+   section 2 et peut donner lieu à une demande de retrait et à des poursuites,
+   notamment pour contrefaçon, concurrence déloyale ou parasitisme.
+
+9. GARANTIE ET RESPONSABILITÉ
+   Le Contenu est fourni « en l'état », sans garantie d'aucune sorte. Dans les
+   limites permises par la loi, le titulaire ne répond pas des dommages liés à
+   son utilisation.
+
+10. DROIT APPLICABLE
+   La présente licence est soumise au droit français.
+
+Demandes d'autorisation : contact@endorium.space

@@ -333,3 +333,16 @@ Le site est en français. Pour l'anglais : dupliquer `index.html` en
 | Documentation produit | [docs/index.md](https://github.com/Endorium-Group/EndoriumFort-CE/blob/master/docs/index.md) |
 | Site en production | [endorium.space](https://endorium.space) |
 | Page de statut | [status.endorium.space](https://status.endorium.space) ([Endorium-Group/EndoriumStatus](https://github.com/Endorium-Group/EndoriumStatus)) |
+
+---
+
+## Licence
+
+**Consultation seule, tous droits réservés.** Ce dépôt est public pour être lu,
+il n'est pas open source. Les textes, argumentaires, logos, visuels, la charte
+graphique et le code ne peuvent être ni copiés, ni adaptés, ni republiés sans
+accord écrit préalable.
+
+Les commandes et exemples de configuration de la documentation peuvent être
+utilisés pour installer et exploiter EndoriumFort. Le texte complet est dans
+[LICENSE](LICENSE) ; pour une autorisation : contact@endorium.space.
